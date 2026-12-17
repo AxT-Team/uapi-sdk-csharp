@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToHtml400ResponseOneOf
+    /// 请求体格式错误
     /// </summary>
     public partial class PostTextMarkdownToHtml400ResponseOneOf : IValidatableObject
     {

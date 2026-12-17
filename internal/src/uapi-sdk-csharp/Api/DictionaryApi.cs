@@ -69,9 +69,10 @@ namespace uapi-sdk-csharp.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="word">要查询的英文单词，长度不超过 64 个字符。</param>
         /// <param name="lang">目标语种。目前仅支持 en（默认）。 (optional, default to en)</param>
+        /// <param name="engine">查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionaryLookupApiResponse"/>&gt;</returns>
-        Task<IGetDictionaryLookupApiResponse> GetDictionaryLookupAsync(string word, Option<string> lang = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetDictionaryLookupApiResponse> GetDictionaryLookupAsync(string word, Option<string> lang = default, Option<string> engine = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 单词查询
@@ -81,9 +82,35 @@ namespace uapi-sdk-csharp.Api
         /// </remarks>
         /// <param name="word">要查询的英文单词，长度不超过 64 个字符。</param>
         /// <param name="lang">目标语种。目前仅支持 en（默认）。 (optional, default to en)</param>
+        /// <param name="engine">查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionaryLookupApiResponse"/>?&gt;</returns>
-        Task<IGetDictionaryLookupApiResponse?> GetDictionaryLookupOrDefaultAsync(string word, Option<string> lang = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetDictionaryLookupApiResponse?> GetDictionaryLookupOrDefaultAsync(string word, Option<string> lang = default, Option<string> engine = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 词典推荐语
+        /// </summary>
+        /// <remarks>
+        /// 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="q">要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。</param>
+        /// <param name="limit">最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionarySuggestApiResponse"/>&gt;</returns>
+        Task<IGetDictionarySuggestApiResponse> GetDictionarySuggestAsync(string q, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 词典推荐语
+        /// </summary>
+        /// <remarks>
+        /// 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+        /// </remarks>
+        /// <param name="q">要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。</param>
+        /// <param name="limit">最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionarySuggestApiResponse"/>?&gt;</returns>
+        Task<IGetDictionarySuggestApiResponse?> GetDictionarySuggestOrDefaultAsync(string q, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -147,6 +174,30 @@ namespace uapi-sdk-csharp.Api
     }
 
     /// <summary>
+    /// The <see cref="IGetDictionarySuggestApiResponse"/>
+    /// </summary>
+    public interface IGetDictionarySuggestApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetDictionarySuggest200Response?>, IBadGateway<uapi-sdk-csharp.Model.GetDictionarySuggest502Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 502 BadGateway
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadGateway { get; }
+    }
+
+    /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
     public class DictionaryApiEvents
@@ -189,6 +240,26 @@ namespace uapi-sdk-csharp.Api
         internal void ExecuteOnErrorGetDictionaryLookup(Exception exception)
         {
             OnErrorGetDictionaryLookup?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetDictionarySuggest;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetDictionarySuggest;
+
+        internal void ExecuteOnGetDictionarySuggest(DictionaryApi.GetDictionarySuggestApiResponse apiResponse)
+        {
+            OnGetDictionarySuggest?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetDictionarySuggest(Exception exception)
+        {
+            OnErrorGetDictionarySuggest?.Invoke(this, new ExceptionEventArgs(exception));
         }
     }
 
@@ -590,21 +661,25 @@ namespace uapi-sdk-csharp.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatGetDictionaryLookup(ref string word, ref Option<string> lang);
+        partial void FormatGetDictionaryLookup(ref string word, ref Option<string> lang, ref Option<string> engine);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="word"></param>
         /// <param name="lang"></param>
+        /// <param name="engine"></param>
         /// <returns></returns>
-        private void ValidateGetDictionaryLookup(string word, Option<string> lang)
+        private void ValidateGetDictionaryLookup(string word, Option<string> lang, Option<string> engine)
         {
             if (word == null)
                 throw new ArgumentNullException(nameof(word));
 
             if (lang.IsSet && lang.Value == null)
                 throw new ArgumentNullException(nameof(lang));
+
+            if (engine.IsSet && engine.Value == null)
+                throw new ArgumentNullException(nameof(engine));
         }
 
         /// <summary>
@@ -613,10 +688,11 @@ namespace uapi-sdk-csharp.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="word"></param>
         /// <param name="lang"></param>
-        private void AfterGetDictionaryLookupDefaultImplementation(IGetDictionaryLookupApiResponse apiResponseLocalVar, string word, Option<string> lang)
+        /// <param name="engine"></param>
+        private void AfterGetDictionaryLookupDefaultImplementation(IGetDictionaryLookupApiResponse apiResponseLocalVar, string word, Option<string> lang, Option<string> engine)
         {
             bool suppressDefaultLog = false;
-            AfterGetDictionaryLookup(ref suppressDefaultLog, apiResponseLocalVar, word, lang);
+            AfterGetDictionaryLookup(ref suppressDefaultLog, apiResponseLocalVar, word, lang, engine);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -628,7 +704,8 @@ namespace uapi-sdk-csharp.Api
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="word"></param>
         /// <param name="lang"></param>
-        partial void AfterGetDictionaryLookup(ref bool suppressDefaultLog, IGetDictionaryLookupApiResponse apiResponseLocalVar, string word, Option<string> lang);
+        /// <param name="engine"></param>
+        partial void AfterGetDictionaryLookup(ref bool suppressDefaultLog, IGetDictionaryLookupApiResponse apiResponseLocalVar, string word, Option<string> lang, Option<string> engine);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -638,10 +715,11 @@ namespace uapi-sdk-csharp.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="word"></param>
         /// <param name="lang"></param>
-        private void OnErrorGetDictionaryLookupDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string word, Option<string> lang)
+        /// <param name="engine"></param>
+        private void OnErrorGetDictionaryLookupDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string word, Option<string> lang, Option<string> engine)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorGetDictionaryLookup(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, word, lang);
+            OnErrorGetDictionaryLookup(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, word, lang, engine);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -655,20 +733,22 @@ namespace uapi-sdk-csharp.Api
         /// <param name="pathLocalVar"></param>
         /// <param name="word"></param>
         /// <param name="lang"></param>
-        partial void OnErrorGetDictionaryLookup(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string word, Option<string> lang);
+        /// <param name="engine"></param>
+        partial void OnErrorGetDictionaryLookup(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string word, Option<string> lang, Option<string> engine);
 
         /// <summary>
         /// 单词查询 想在自己的背单词应用、阅读插件或聊天机器人里加个查词功能？输入一个英文单词，就能立刻拿到一本详尽的“微型词典”。  ## 功能概述 传入你要查询的英文单词，接口会返回一整份全方位的词条数据。数据结构是高度动态的——如果某个单词没有常见词组或近义词，对应的字段会自动省略，方便前端精简渲染。  ## 返回内容涵盖 - **音标与发音** (&#x60;phonetics&#x60;)：包含英式（UK）与美式（US）音标，以及可直接在前端播放的发音音频链接。 - **中文释义** (&#x60;definitions&#x60;)：按词性归类的中文翻译。 - **英英释义** (&#x60;english_definitions&#x60;)：英文原汁原味的解释及附带的短例句。 - **词形变化** (&#x60;word_forms&#x60;)：复数、过去式、比较级等形态转换。 - **词组与近义词** (&#x60;phrases&#x60; / &#x60;synonyms&#x60;)：常见的搭配词组，以及按词性归类的近义词。 - **双语例句** (&#x60;examples&#x60;)：真实语境下的中英双语例句。
         /// </summary>
         /// <param name="word">要查询的英文单词，长度不超过 64 个字符。</param>
         /// <param name="lang">目标语种。目前仅支持 en（默认）。 (optional, default to en)</param>
+        /// <param name="engine">查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionaryLookupApiResponse"/>&gt;</returns>
-        public async Task<IGetDictionaryLookupApiResponse?> GetDictionaryLookupOrDefaultAsync(string word, Option<string> lang = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetDictionaryLookupApiResponse?> GetDictionaryLookupOrDefaultAsync(string word, Option<string> lang = default, Option<string> engine = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await GetDictionaryLookupAsync(word, lang, cancellationToken).ConfigureAwait(false);
+                return await GetDictionaryLookupAsync(word, lang, engine, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -682,17 +762,18 @@ namespace uapi-sdk-csharp.Api
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="word">要查询的英文单词，长度不超过 64 个字符。</param>
         /// <param name="lang">目标语种。目前仅支持 en（默认）。 (optional, default to en)</param>
+        /// <param name="engine">查询引擎。设为 local 时走高速模式，延迟更低；不传则使用默认查询方式。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionaryLookupApiResponse"/>&gt;</returns>
-        public async Task<IGetDictionaryLookupApiResponse> GetDictionaryLookupAsync(string word, Option<string> lang = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetDictionaryLookupApiResponse> GetDictionaryLookupAsync(string word, Option<string> lang = default, Option<string> engine = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateGetDictionaryLookup(word, lang);
+                ValidateGetDictionaryLookup(word, lang, engine);
 
-                FormatGetDictionaryLookup(ref word, ref lang);
+                FormatGetDictionaryLookup(ref word, ref lang, ref engine);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -709,6 +790,9 @@ namespace uapi-sdk-csharp.Api
 
                     if (lang.IsSet)
                         parseQueryStringLocalVar["lang"] = ClientUtils.ParameterToString(lang.Value);
+
+                    if (engine.IsSet)
+                        parseQueryStringLocalVar["engine"] = ClientUtils.ParameterToString(engine.Value);
 
                     uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
 
@@ -741,7 +825,7 @@ namespace uapi-sdk-csharp.Api
                             }
                         }
 
-                        AfterGetDictionaryLookupDefaultImplementation(apiResponseLocalVar, word, lang);
+                        AfterGetDictionaryLookupDefaultImplementation(apiResponseLocalVar, word, lang, engine);
 
                         Events.ExecuteOnGetDictionaryLookup(apiResponseLocalVar);
 
@@ -751,7 +835,7 @@ namespace uapi-sdk-csharp.Api
             }
             catch(Exception e)
             {
-                OnErrorGetDictionaryLookupDefaultImplementation(e, "/dictionary/lookup", uriBuilderLocalVar.Path, word, lang);
+                OnErrorGetDictionaryLookupDefaultImplementation(e, "/dictionary/lookup", uriBuilderLocalVar.Path, word, lang, engine);
                 Events.ExecuteOnErrorGetDictionaryLookup(e);
                 throw;
             }
@@ -907,6 +991,306 @@ namespace uapi-sdk-csharp.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryBadGateway([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetDictionaryLookup502Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadGateway();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)502);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetDictionarySuggest(ref string q, ref Option<int> limit);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="q"></param>
+        /// <returns></returns>
+        private void ValidateGetDictionarySuggest(string q)
+        {
+            if (q == null)
+                throw new ArgumentNullException(nameof(q));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="q"></param>
+        /// <param name="limit"></param>
+        private void AfterGetDictionarySuggestDefaultImplementation(IGetDictionarySuggestApiResponse apiResponseLocalVar, string q, Option<int> limit)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetDictionarySuggest(ref suppressDefaultLog, apiResponseLocalVar, q, limit);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="q"></param>
+        /// <param name="limit"></param>
+        partial void AfterGetDictionarySuggest(ref bool suppressDefaultLog, IGetDictionarySuggestApiResponse apiResponseLocalVar, string q, Option<int> limit);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="q"></param>
+        /// <param name="limit"></param>
+        private void OnErrorGetDictionarySuggestDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string q, Option<int> limit)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetDictionarySuggest(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, q, limit);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="q"></param>
+        /// <param name="limit"></param>
+        partial void OnErrorGetDictionarySuggest(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string q, Option<int> limit);
+
+        /// <summary>
+        /// 词典推荐语 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+        /// </summary>
+        /// <param name="q">要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。</param>
+        /// <param name="limit">最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionarySuggestApiResponse"/>&gt;</returns>
+        public async Task<IGetDictionarySuggestApiResponse?> GetDictionarySuggestOrDefaultAsync(string q, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetDictionarySuggestAsync(q, limit, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 词典推荐语 想在查词框里加上“边输入边联想”的丝滑体验？用户刚敲下几个字母，就能立刻看到相关的候选词，这就是这个接口的拿手好戏。  ## 功能概述 传入用户正在输入的前缀 &#x60;q&#x60;（也兼容参数名 &#x60;word&#x60;），接口会快速返回一组匹配的候选单词，并附带简短的中文释义。用户选中某个词后，你可以再拿它去调用[单词查询](/docs/api-reference/get-dictionary-lookup)接口获取完整的词条详情。  ## 返回内容涵盖 - **query**：本次实际参与匹配的查询前缀。 - **count**：返回的候选词数量。 - **suggestions**：推荐列表数组。每项包含 &#x60;word&#x60;（候选词）和可选的 &#x60;meaning&#x60;（简短释义）。  ## 使用须知 **空结果处理** 当输入的前缀没有匹配到任何单词时，接口会正常返回 HTTP 200，并且 &#x60;suggestions&#x60; 会是一个空数组 &#x60;[]&#x60;。在前端对接时，直接将候选列表置空即可，无需将其当做异常错误来处理。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="q">要联想的英文前缀，长度不超过 64 个字符（也支持使用参数名 word）。</param>
+        /// <param name="limit">最多返回多少条候选词。默认 10，最大 30。 (optional, default to 10)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetDictionarySuggestApiResponse"/>&gt;</returns>
+        public async Task<IGetDictionarySuggestApiResponse> GetDictionarySuggestAsync(string q, Option<int> limit = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetDictionarySuggest(q);
+
+                FormatGetDictionarySuggest(ref q, ref limit);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/dictionary/suggest"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/dictionary/suggest");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    parseQueryStringLocalVar["q"] = ClientUtils.ParameterToString(q);
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetDictionarySuggestApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetDictionarySuggestApiResponse>();
+                        GetDictionarySuggestApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/dictionary/suggest", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetDictionarySuggestDefaultImplementation(apiResponseLocalVar, q, limit);
+
+                        Events.ExecuteOnGetDictionarySuggest(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetDictionarySuggestDefaultImplementation(e, "/dictionary/suggest", uriBuilderLocalVar.Path, q, limit);
+                Events.ExecuteOnErrorGetDictionarySuggest(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetDictionarySuggestApiResponse"/>
+        /// </summary>
+        public partial class GetDictionarySuggestApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetDictionarySuggestApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetDictionarySuggestApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetDictionarySuggestApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetDictionarySuggestApiResponse(ILogger<GetDictionarySuggestApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetDictionarySuggestApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetDictionarySuggestApiResponse(ILogger<GetDictionarySuggestApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetDictionarySuggest200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetDictionarySuggest200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetDictionarySuggest200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadGateway => 502 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetDictionarySuggest502Response? BadGateway()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadGateway
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetDictionarySuggest502Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 502 BadGateway and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadGateway([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetDictionarySuggest502Response? result)
             {
                 result = null;
 

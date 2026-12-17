@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToPdf400ResponseOneOf3
+    /// 图片地址不支持
     /// </summary>
     public partial class PostTextMarkdownToPdf400ResponseOneOf3 : IValidatableObject
     {
@@ -69,7 +69,7 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Gets or Sets Message
         /// </summary>
-        /* <example>链接协议仅支持 http、https 或 mailto</example> */
+        /* <example>Markdown 图片只允许使用 data URI 或公网可访问的 http、https 地址，不支持本地文件路径</example> */
         [JsonPropertyName("message")]
         public string? Message { get { return this.MessageOption; } set { this.MessageOption = new(value); } }
 

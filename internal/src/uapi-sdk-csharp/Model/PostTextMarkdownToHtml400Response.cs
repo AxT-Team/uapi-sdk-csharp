@@ -43,20 +43,20 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostTextMarkdownToHtml400Response" /> class.
         /// </summary>
-        /// <param name="markdown"></param>
-        public PostTextMarkdownToHtml400Response(Markdown markdown)
+        /// <param name="postTextMarkdownToHtml400ResponseOneOf1"></param>
+        public PostTextMarkdownToHtml400Response(PostTextMarkdownToHtml400ResponseOneOf1 postTextMarkdownToHtml400ResponseOneOf1)
         {
-            Markdown = markdown;
+            PostTextMarkdownToHtml400ResponseOneOf1 = postTextMarkdownToHtml400ResponseOneOf1;
             OnCreated();
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PostTextMarkdownToHtml400Response" /> class.
         /// </summary>
-        /// <param name="postTextMarkdownToHtml400ResponseOneOf1"></param>
-        public PostTextMarkdownToHtml400Response(PostTextMarkdownToHtml400ResponseOneOf1 postTextMarkdownToHtml400ResponseOneOf1)
+        /// <param name="postTextMarkdownToHtml400ResponseOneOf2"></param>
+        public PostTextMarkdownToHtml400Response(PostTextMarkdownToHtml400ResponseOneOf2 postTextMarkdownToHtml400ResponseOneOf2)
         {
-            PostTextMarkdownToHtml400ResponseOneOf1 = postTextMarkdownToHtml400ResponseOneOf1;
+            PostTextMarkdownToHtml400ResponseOneOf2 = postTextMarkdownToHtml400ResponseOneOf2;
             OnCreated();
         }
 
@@ -68,14 +68,14 @@ namespace uapi-sdk-csharp.Model
         public PostTextMarkdownToHtml400ResponseOneOf? PostTextMarkdownToHtml400ResponseOneOf { get; set; }
 
         /// <summary>
-        /// Gets or Sets Markdown
-        /// </summary>
-        public Markdown? Markdown { get; set; }
-
-        /// <summary>
         /// Gets or Sets PostTextMarkdownToHtml400ResponseOneOf1
         /// </summary>
         public PostTextMarkdownToHtml400ResponseOneOf1? PostTextMarkdownToHtml400ResponseOneOf1 { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PostTextMarkdownToHtml400ResponseOneOf2
+        /// </summary>
+        public PostTextMarkdownToHtml400ResponseOneOf2? PostTextMarkdownToHtml400ResponseOneOf2 { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -123,8 +123,8 @@ namespace uapi-sdk-csharp.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             PostTextMarkdownToHtml400ResponseOneOf? postTextMarkdownToHtml400ResponseOneOf = default;
-            Markdown? markdown = default;
             PostTextMarkdownToHtml400ResponseOneOf1? postTextMarkdownToHtml400ResponseOneOf1 = default;
+            PostTextMarkdownToHtml400ResponseOneOf2? postTextMarkdownToHtml400ResponseOneOf2 = default;
 
             Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
             while (utf8JsonReaderOneOf.Read())
@@ -140,11 +140,11 @@ namespace uapi-sdk-csharp.Model
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToHtml400ResponseOneOf?>(ref utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf, jsonSerializerOptions, out postTextMarkdownToHtml400ResponseOneOf);
 
-                    Utf8JsonReader utf8JsonReaderMarkdown = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Markdown?>(ref utf8JsonReaderMarkdown, jsonSerializerOptions, out markdown);
-
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf1 = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToHtml400ResponseOneOf1?>(ref utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf1, jsonSerializerOptions, out postTextMarkdownToHtml400ResponseOneOf1);
+
+                    Utf8JsonReader utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf2 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<PostTextMarkdownToHtml400ResponseOneOf2?>(ref utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf2, jsonSerializerOptions, out postTextMarkdownToHtml400ResponseOneOf2);
                 }
             }
 
@@ -172,11 +172,11 @@ namespace uapi-sdk-csharp.Model
             if (postTextMarkdownToHtml400ResponseOneOf != null)
                 return new PostTextMarkdownToHtml400Response(postTextMarkdownToHtml400ResponseOneOf);
 
-            if (markdown != null)
-                return new PostTextMarkdownToHtml400Response(markdown);
-
             if (postTextMarkdownToHtml400ResponseOneOf1 != null)
                 return new PostTextMarkdownToHtml400Response(postTextMarkdownToHtml400ResponseOneOf1);
+
+            if (postTextMarkdownToHtml400ResponseOneOf2 != null)
+                return new PostTextMarkdownToHtml400Response(postTextMarkdownToHtml400ResponseOneOf2);
 
             throw new JsonException();
         }

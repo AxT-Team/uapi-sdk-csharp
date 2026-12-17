@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToPdf413ResponseOneOf
+    /// Markdown 文本过大
     /// </summary>
     public partial class PostTextMarkdownToPdf413ResponseOneOf : IValidatableObject
     {
@@ -55,7 +55,7 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Gets or Sets Code
         /// </summary>
-        /* <example>FILE_TOO_LARGE</example> */
+        /* <example>TEXT_TOO_LARGE</example> */
         [JsonPropertyName("code")]
         public string? Code { get { return this.CodeOption; } set { this.CodeOption = new(value); } }
 
@@ -69,7 +69,7 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Gets or Sets Message
         /// </summary>
-        /* <example>Markdown 中的图片体积过大，请换一张更小的图片再试</example> */
+        /* <example>Markdown 内容不能超过 1MB</example> */
         [JsonPropertyName("message")]
         public string? Message { get { return this.MessageOption; } set { this.MessageOption = new(value); } }
 

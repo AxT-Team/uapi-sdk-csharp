@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostImageOcr400ResponseOneOf1
+    /// 输入源冲突
     /// </summary>
     public partial class PostImageOcr400ResponseOneOf1 : IValidatableObject
     {

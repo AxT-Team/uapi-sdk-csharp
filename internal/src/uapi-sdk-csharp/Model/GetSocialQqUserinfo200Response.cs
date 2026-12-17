@@ -51,15 +51,15 @@ namespace uapi-sdk-csharp.Model
         /// <param name="qid">QQ个性域名</param>
         /// <param name="qq">QQ号</param>
         /// <param name="qqLevel">QQ等级。用户隐藏时返回 null</param>
-        /// <param name="regTime">注册时间（ISO 8601格式）</param>
+        /// <param name="regTime">QQ 注册时间（ISO 8601 格式）</param>
         /// <param name="sex">性别</param>
-        /// <param name="videoVipLevel">腾讯影视会员等级（可选）</param>
+        /// <param name="videoVipLevel">腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略</param>
         /// <param name="vipLevel">VIP等级</param>
         /// <param name="vipStatus">会员开通状态</param>
         /// <param name="vipType">会员类型</param>
         /// <param name="yellowDiamondLevel">黄钻等级（可选）</param>
         [JsonConstructor]
-        public GetSocialQqUserinfo200Response(Option<int?> age = default, Option<string?> avatarUrl = default, Option<int?> bigClubLevel = default, Option<string?> email = default, Option<int?> greenDiamondLevel = default, Option<bool?> isBigClub = default, Option<bool?> isSvip = default, Option<bool?> isVip = default, Option<bool?> isYearsVip = default, Option<string?> lastUpdated = default, Option<string?> location = default, Option<string?> longNick = default, Option<int?> loverVipLevel = default, Option<string?> nickname = default, Option<GetSocialQqUserinfo200ResponsePrivilegeIcons?> privilegeIcons = default, Option<string?> qid = default, Option<string?> qq = default, Option<int?> qqLevel = default, Option<string?> regTime = default, Option<string?> sex = default, Option<int?> videoVipLevel = default, Option<int?> vipLevel = default, Option<int?> vipStatus = default, Option<int?> vipType = default, Option<int?> yellowDiamondLevel = default)
+        public GetSocialQqUserinfo200Response(Option<int?> age = default, Option<string?> avatarUrl = default, Option<int?> bigClubLevel = default, Option<string?> email = default, Option<int?> greenDiamondLevel = default, Option<bool?> isBigClub = default, Option<bool?> isSvip = default, Option<bool?> isVip = default, Option<bool?> isYearsVip = default, Option<string?> lastUpdated = default, Option<string?> location = default, Option<string?> longNick = default, Option<int?> loverVipLevel = default, Option<string?> nickname = default, Option<GetSocialQqUserinfo200ResponsePrivilegeIcons?> privilegeIcons = default, Option<string?> qid = default, Option<string?> qq = default, Option<Object?> qqLevel = default, Option<string?> regTime = default, Option<string?> sex = default, Option<int?> videoVipLevel = default, Option<int?> vipLevel = default, Option<int?> vipStatus = default, Option<int?> vipType = default, Option<int?> yellowDiamondLevel = default)
         {
             AgeOption = age;
             AvatarUrlOption = avatarUrl;
@@ -349,7 +349,7 @@ namespace uapi-sdk-csharp.Model
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<int?> QqLevelOption { get; private set; }
+        public Option<Object?> QqLevelOption { get; private set; }
 
         /// <summary>
         /// QQ等级。用户隐藏时返回 null
@@ -357,7 +357,7 @@ namespace uapi-sdk-csharp.Model
         /// <value>QQ等级。用户隐藏时返回 null</value>
         /* <example>64</example> */
         [JsonPropertyName("qq_level")]
-        public int? QqLevel { get { return this.QqLevelOption; } set { this.QqLevelOption = new(value); } }
+        public Object? QqLevel { get { return this.QqLevelOption; } set { this.QqLevelOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of RegTime
@@ -367,10 +367,10 @@ namespace uapi-sdk-csharp.Model
         public Option<string?> RegTimeOption { get; private set; }
 
         /// <summary>
-        /// 注册时间（ISO 8601格式）
+        /// QQ 注册时间（ISO 8601 格式）
         /// </summary>
-        /// <value>注册时间（ISO 8601格式）</value>
-        /* <example>2008-03-15T10:30:00Z</example> */
+        /// <value>QQ 注册时间（ISO 8601 格式）</value>
+        /* <example>2008-03-15T10:30:00+08:00</example> */
         [JsonPropertyName("reg_time")]
         public string? RegTime { get { return this.RegTimeOption; } set { this.RegTimeOption = new(value); } }
 
@@ -397,9 +397,9 @@ namespace uapi-sdk-csharp.Model
         public Option<int?> VideoVipLevelOption { get; private set; }
 
         /// <summary>
-        /// 腾讯影视会员等级（可选）
+        /// 腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略
         /// </summary>
-        /// <value>腾讯影视会员等级（可选）</value>
+        /// <value>腾讯影视会员等级（可选）。不需要额外传参；当上游未返回或等级为 0 时，该字段会省略</value>
         /* <example>7</example> */
         [JsonPropertyName("video_vip_level")]
         public int? VideoVipLevel { get { return this.VideoVipLevelOption; } set { this.VideoVipLevelOption = new(value); } }
@@ -551,7 +551,7 @@ namespace uapi-sdk-csharp.Model
             Option<GetSocialQqUserinfo200ResponsePrivilegeIcons?> privilegeIcons = default;
             Option<string?> qid = default;
             Option<string?> qq = default;
-            Option<int?> qqLevel = default;
+            Option<Object?> qqLevel = default;
             Option<string?> regTime = default;
             Option<string?> sex = default;
             Option<int?> videoVipLevel = default;
@@ -627,7 +627,7 @@ namespace uapi-sdk-csharp.Model
                             qq = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "qq_level":
-                            qqLevel = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            qqLevel = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "reg_time":
                             regTime = new Option<string?>(utf8JsonReader.GetString()!);
@@ -843,10 +843,12 @@ namespace uapi-sdk-csharp.Model
 
             if (getSocialQqUserinfo200Response.QqLevelOption.IsSet)
                 if (getSocialQqUserinfo200Response.QqLevelOption.Value != null)
-                    writer.WriteNumber("qq_level", getSocialQqUserinfo200Response.QqLevelOption.Value!.Value);
+                {
+                    writer.WritePropertyName("qq_level");
+                    JsonSerializer.Serialize(writer, getSocialQqUserinfo200Response.QqLevel, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("qq_level");
-
             if (getSocialQqUserinfo200Response.RegTimeOption.IsSet)
                 writer.WriteString("reg_time", getSocialQqUserinfo200Response.RegTime);
 

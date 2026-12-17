@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToPdf400ResponseOneOf1
+    /// 纸张参数错误
     /// </summary>
     public partial class PostTextMarkdownToPdf400ResponseOneOf1 : IValidatableObject
     {

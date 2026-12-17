@@ -510,7 +510,7 @@ namespace uapi-sdk-csharp.Model
                             liveTime = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "new_pendants":
-                            newPendants = new Option<GetSocialBilibiliLiveroom200ResponseNewPendants?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendants>(ref utf8JsonReader, jsonSerializerOptions));
+                            newPendants = new Option<GetSocialBilibiliLiveroom200ResponseNewPendants?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendants>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "online":
                             online = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
@@ -574,6 +574,9 @@ namespace uapi-sdk-csharp.Model
 
             if (liveTime.IsSet && liveTime.Value == null)
                 throw new ArgumentNullException(nameof(liveTime), "Property is not nullable for class GetSocialBilibiliLiveroom200Response.");
+
+            if (newPendants.IsSet && newPendants.Value == null)
+                throw new ArgumentNullException(nameof(newPendants), "Property is not nullable for class GetSocialBilibiliLiveroom200Response.");
 
             if (online.IsSet && online.Value == null)
                 throw new ArgumentNullException(nameof(online), "Property is not nullable for class GetSocialBilibiliLiveroom200Response.");
@@ -647,6 +650,9 @@ namespace uapi-sdk-csharp.Model
             if (getSocialBilibiliLiveroom200Response.LiveTimeOption.IsSet && getSocialBilibiliLiveroom200Response.LiveTime == null)
                 throw new ArgumentNullException(nameof(getSocialBilibiliLiveroom200Response.LiveTime), "Property is required for class GetSocialBilibiliLiveroom200Response.");
 
+            if (getSocialBilibiliLiveroom200Response.NewPendantsOption.IsSet && getSocialBilibiliLiveroom200Response.NewPendants == null)
+                throw new ArgumentNullException(nameof(getSocialBilibiliLiveroom200Response.NewPendants), "Property is required for class GetSocialBilibiliLiveroom200Response.");
+
             if (getSocialBilibiliLiveroom200Response.ParentAreaNameOption.IsSet && getSocialBilibiliLiveroom200Response.ParentAreaName == null)
                 throw new ArgumentNullException(nameof(getSocialBilibiliLiveroom200Response.ParentAreaName), "Property is required for class GetSocialBilibiliLiveroom200Response.");
 
@@ -692,13 +698,10 @@ namespace uapi-sdk-csharp.Model
                 writer.WriteString("live_time", getSocialBilibiliLiveroom200Response.LiveTime);
 
             if (getSocialBilibiliLiveroom200Response.NewPendantsOption.IsSet)
-                if (getSocialBilibiliLiveroom200Response.NewPendantsOption.Value != null)
-                {
-                    writer.WritePropertyName("new_pendants");
-                    JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200Response.NewPendants, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("new_pendants");
+            {
+                writer.WritePropertyName("new_pendants");
+                JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200Response.NewPendants, jsonSerializerOptions);
+            }
             if (getSocialBilibiliLiveroom200Response.OnlineOption.IsSet)
                 writer.WriteNumber("online", getSocialBilibiliLiveroom200Response.OnlineOption.Value!.Value);
 

@@ -26,20 +26,22 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// 分钟级降水预报（minutely&#x3D;true 时返回，仅国内城市可用，精确到2分钟）
+    /// 分钟级降水预报（minutely&#x3D;true 时返回）。国内城市精确到2分钟，国际城市通常为15分钟粒度，部分欧洲城市可达5分钟
     /// </summary>
     public partial class GetMiscWeather200ResponseMinutelyPrecip : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="GetMiscWeather200ResponseMinutelyPrecip" /> class.
         /// </summary>
-        /// <param name="data">精确到2分钟的数据点</param>
+        /// <param name="data">分钟级降水数据点，相邻点间隔见 granularity_minutes</param>
+        /// <param name="granularityMinutes">相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟</param>
         /// <param name="summary">降水描述</param>
         /// <param name="updateTime">更新时间</param>
         [JsonConstructor]
-        public GetMiscWeather200ResponseMinutelyPrecip(Option<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>?> data = default, Option<string?> summary = default, Option<string?> updateTime = default)
+        public GetMiscWeather200ResponseMinutelyPrecip(Option<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>?> data = default, Option<decimal?> granularityMinutes = default, Option<string?> summary = default, Option<string?> updateTime = default)
         {
             DataOption = data;
+            GranularityMinutesOption = granularityMinutes;
             SummaryOption = summary;
             UpdateTimeOption = updateTime;
             OnCreated();
@@ -55,11 +57,26 @@ namespace uapi-sdk-csharp.Model
         public Option<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>?> DataOption { get; private set; }
 
         /// <summary>
-        /// 精确到2分钟的数据点
+        /// 分钟级降水数据点，相邻点间隔见 granularity_minutes
         /// </summary>
-        /// <value>精确到2分钟的数据点</value>
+        /// <value>分钟级降水数据点，相邻点间隔见 granularity_minutes</value>
         [JsonPropertyName("data")]
         public List<GetMiscWeather200ResponseMinutelyPrecipDataInner>? Data { get { return this.DataOption; } set { this.DataOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of GranularityMinutes
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> GranularityMinutesOption { get; private set; }
+
+        /// <summary>
+        /// 相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟
+        /// </summary>
+        /// <value>相邻数据点的时间间隔（分钟）。国内城市为1-2分钟，国际城市通常为15分钟，部分欧洲城市为5分钟</value>
+        /* <example>2</example> */
+        [JsonPropertyName("granularity_minutes")]
+        public decimal? GranularityMinutes { get { return this.GranularityMinutesOption; } set { this.GranularityMinutesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Summary
@@ -100,6 +117,7 @@ namespace uapi-sdk-csharp.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class GetMiscWeather200ResponseMinutelyPrecip {\n");
             sb.Append("  Data: ").Append(Data).Append("\n");
+            sb.Append("  GranularityMinutes: ").Append(GranularityMinutes).Append("\n");
             sb.Append("  Summary: ").Append(Summary).Append("\n");
             sb.Append("  UpdateTime: ").Append(UpdateTime).Append("\n");
             sb.Append("}\n");
@@ -140,6 +158,7 @@ namespace uapi-sdk-csharp.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>?> data = default;
+            Option<decimal?> granularityMinutes = default;
             Option<string?> summary = default;
             Option<string?> updateTime = default;
 
@@ -161,6 +180,9 @@ namespace uapi-sdk-csharp.Model
                         case "data":
                             data = new Option<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>?>(JsonSerializer.Deserialize<List<GetMiscWeather200ResponseMinutelyPrecipDataInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "granularity_minutes":
+                            granularityMinutes = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
+                            break;
                         case "summary":
                             summary = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -176,13 +198,16 @@ namespace uapi-sdk-csharp.Model
             if (data.IsSet && data.Value == null)
                 throw new ArgumentNullException(nameof(data), "Property is not nullable for class GetMiscWeather200ResponseMinutelyPrecip.");
 
+            if (granularityMinutes.IsSet && granularityMinutes.Value == null)
+                throw new ArgumentNullException(nameof(granularityMinutes), "Property is not nullable for class GetMiscWeather200ResponseMinutelyPrecip.");
+
             if (summary.IsSet && summary.Value == null)
                 throw new ArgumentNullException(nameof(summary), "Property is not nullable for class GetMiscWeather200ResponseMinutelyPrecip.");
 
             if (updateTime.IsSet && updateTime.Value == null)
                 throw new ArgumentNullException(nameof(updateTime), "Property is not nullable for class GetMiscWeather200ResponseMinutelyPrecip.");
 
-            return new GetMiscWeather200ResponseMinutelyPrecip(data, summary, updateTime);
+            return new GetMiscWeather200ResponseMinutelyPrecip(data, granularityMinutes, summary, updateTime);
         }
 
         /// <summary>
@@ -223,6 +248,9 @@ namespace uapi-sdk-csharp.Model
                 writer.WritePropertyName("data");
                 JsonSerializer.Serialize(writer, getMiscWeather200ResponseMinutelyPrecip.Data, jsonSerializerOptions);
             }
+            if (getMiscWeather200ResponseMinutelyPrecip.GranularityMinutesOption.IsSet)
+                writer.WriteNumber("granularity_minutes", getMiscWeather200ResponseMinutelyPrecip.GranularityMinutesOption.Value!.Value);
+
             if (getMiscWeather200ResponseMinutelyPrecip.SummaryOption.IsSet)
                 writer.WriteString("summary", getMiscWeather200ResponseMinutelyPrecip.Summary);
 

@@ -115,7 +115,7 @@ namespace uapi-sdk-csharp.Model
         /// 协作者列表。受权限限制时可能为 null 或空数组。
         /// </summary>
         /// <value>协作者列表。受权限限制时可能为 null 或空数组。</value>
-        /* <example>[{&quot;email&quot;:&quot;public@example.com&quot;,&quot;login&quot;:&quot;octocat&quot;,&quot;name&quot;:&quot;The Octocat&quot;,&quot;url&quot;:&quot;https://github.com/octocat&quot;}]</example> */
+        /* <example>[{&quot;login&quot;:&quot;octocat&quot;,&quot;name&quot;:&quot;The Octocat&quot;,&quot;email&quot;:&quot;public@example.com&quot;,&quot;url&quot;:&quot;https://github.com/octocat&quot;}]</example> */
         [JsonPropertyName("collaborators")]
         public List<GetGithubRepo200ResponseCollaboratorsInner>? Collaborators { get { return this.CollaboratorsOption; } set { this.CollaboratorsOption = new(value); } }
 
@@ -280,7 +280,7 @@ namespace uapi-sdk-csharp.Model
         /// 语言统计（键为语言名，值为代码字节数）。
         /// </summary>
         /// <value>语言统计（键为语言名，值为代码字节数）。</value>
-        /* <example>{&quot;Assembly&quot;:2345678,&quot;C&quot;:123456789}</example> */
+        /* <example>{&quot;C&quot;:123456789,&quot;Assembly&quot;:2345678}</example> */
         [JsonPropertyName("languages")]
         public Dictionary<string, int>? Languages { get { return this.LanguagesOption; } set { this.LanguagesOption = new(value); } }
 
@@ -323,7 +323,7 @@ namespace uapi-sdk-csharp.Model
         /// 维护者列表（根据默认分支近期提交推断）。
         /// </summary>
         /// <value>维护者列表（根据默认分支近期提交推断）。</value>
-        /* <example>[{&quot;email&quot;:&quot;devA@users.noreply.github.com&quot;,&quot;login&quot;:&quot;devA&quot;,&quot;name&quot;:&quot;Dev A&quot;,&quot;url&quot;:&quot;https://github.com/devA&quot;}]</example> */
+        /* <example>[{&quot;login&quot;:&quot;devA&quot;,&quot;name&quot;:&quot;Dev A&quot;,&quot;email&quot;:&quot;devA@users.noreply.github.com&quot;,&quot;url&quot;:&quot;https://github.com/devA&quot;}]</example> */
         [JsonPropertyName("maintainers")]
         public List<GetGithubRepo200ResponseCollaboratorsInner>? Maintainers { get { return this.MaintainersOption; } set { this.MaintainersOption = new(value); } }
 
@@ -575,7 +575,7 @@ namespace uapi-sdk-csharp.Model
                             archived = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "collaborators":
-                            collaborators = new Option<List<GetGithubRepo200ResponseCollaboratorsInner>?>(JsonSerializer.Deserialize<List<GetGithubRepo200ResponseCollaboratorsInner>>(ref utf8JsonReader, jsonSerializerOptions));
+                            collaborators = new Option<List<GetGithubRepo200ResponseCollaboratorsInner>?>(JsonSerializer.Deserialize<List<GetGithubRepo200ResponseCollaboratorsInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "created_at":
                             createdAt = new Option<DateTime?>(JsonSerializer.Deserialize<DateTime>(ref utf8JsonReader, jsonSerializerOptions));
@@ -611,7 +611,7 @@ namespace uapi-sdk-csharp.Model
                             languages = new Option<Dictionary<string, int>?>(JsonSerializer.Deserialize<Dictionary<string, int>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "latest_release":
-                            latestRelease = new Option<GetGithubRepo200ResponseLatestRelease?>(JsonSerializer.Deserialize<GetGithubRepo200ResponseLatestRelease>(ref utf8JsonReader, jsonSerializerOptions));
+                            latestRelease = new Option<GetGithubRepo200ResponseLatestRelease?>(JsonSerializer.Deserialize<GetGithubRepo200ResponseLatestRelease>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "license":
                             license = new Option<string?>(utf8JsonReader.GetString()!);
@@ -652,6 +652,9 @@ namespace uapi-sdk-csharp.Model
             if (archived.IsSet && archived.Value == null)
                 throw new ArgumentNullException(nameof(archived), "Property is not nullable for class GetGithubRepo200Response.");
 
+            if (collaborators.IsSet && collaborators.Value == null)
+                throw new ArgumentNullException(nameof(collaborators), "Property is not nullable for class GetGithubRepo200Response.");
+
             if (createdAt.IsSet && createdAt.Value == null)
                 throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class GetGithubRepo200Response.");
 
@@ -684,6 +687,9 @@ namespace uapi-sdk-csharp.Model
 
             if (languages.IsSet && languages.Value == null)
                 throw new ArgumentNullException(nameof(languages), "Property is not nullable for class GetGithubRepo200Response.");
+
+            if (latestRelease.IsSet && latestRelease.Value == null)
+                throw new ArgumentNullException(nameof(latestRelease), "Property is not nullable for class GetGithubRepo200Response.");
 
             if (license.IsSet && license.Value == null)
                 throw new ArgumentNullException(nameof(license), "Property is not nullable for class GetGithubRepo200Response.");
@@ -742,6 +748,9 @@ namespace uapi-sdk-csharp.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, GetGithubRepo200Response getGithubRepo200Response, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (getGithubRepo200Response.CollaboratorsOption.IsSet && getGithubRepo200Response.Collaborators == null)
+                throw new ArgumentNullException(nameof(getGithubRepo200Response.Collaborators), "Property is required for class GetGithubRepo200Response.");
+
             if (getGithubRepo200Response.DefaultBranchOption.IsSet && getGithubRepo200Response.DefaultBranch == null)
                 throw new ArgumentNullException(nameof(getGithubRepo200Response.DefaultBranch), "Property is required for class GetGithubRepo200Response.");
 
@@ -763,6 +772,9 @@ namespace uapi-sdk-csharp.Model
             if (getGithubRepo200Response.LanguagesOption.IsSet && getGithubRepo200Response.Languages == null)
                 throw new ArgumentNullException(nameof(getGithubRepo200Response.Languages), "Property is required for class GetGithubRepo200Response.");
 
+            if (getGithubRepo200Response.LatestReleaseOption.IsSet && getGithubRepo200Response.LatestRelease == null)
+                throw new ArgumentNullException(nameof(getGithubRepo200Response.LatestRelease), "Property is required for class GetGithubRepo200Response.");
+
             if (getGithubRepo200Response.LicenseOption.IsSet && getGithubRepo200Response.License == null)
                 throw new ArgumentNullException(nameof(getGithubRepo200Response.License), "Property is required for class GetGithubRepo200Response.");
 
@@ -782,13 +794,10 @@ namespace uapi-sdk-csharp.Model
                 writer.WriteBoolean("archived", getGithubRepo200Response.ArchivedOption.Value!.Value);
 
             if (getGithubRepo200Response.CollaboratorsOption.IsSet)
-                if (getGithubRepo200Response.CollaboratorsOption.Value != null)
-                {
-                    writer.WritePropertyName("collaborators");
-                    JsonSerializer.Serialize(writer, getGithubRepo200Response.Collaborators, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("collaborators");
+            {
+                writer.WritePropertyName("collaborators");
+                JsonSerializer.Serialize(writer, getGithubRepo200Response.Collaborators, jsonSerializerOptions);
+            }
             if (getGithubRepo200Response.CreatedAtOption.IsSet)
                 writer.WriteString("created_at", getGithubRepo200Response.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
 
@@ -825,13 +834,10 @@ namespace uapi-sdk-csharp.Model
                 JsonSerializer.Serialize(writer, getGithubRepo200Response.Languages, jsonSerializerOptions);
             }
             if (getGithubRepo200Response.LatestReleaseOption.IsSet)
-                if (getGithubRepo200Response.LatestReleaseOption.Value != null)
-                {
-                    writer.WritePropertyName("latest_release");
-                    JsonSerializer.Serialize(writer, getGithubRepo200Response.LatestRelease, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("latest_release");
+            {
+                writer.WritePropertyName("latest_release");
+                JsonSerializer.Serialize(writer, getGithubRepo200Response.LatestRelease, jsonSerializerOptions);
+            }
             if (getGithubRepo200Response.LicenseOption.IsSet)
                 writer.WriteString("license", getGithubRepo200Response.License);
 

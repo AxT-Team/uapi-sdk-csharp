@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// GetMiscHotboard200ResponseOneOf
+    /// 默认模式 / 时光机模式
     /// </summary>
     public partial class GetMiscHotboard200ResponseOneOf : IValidatableObject
     {
@@ -36,7 +36,7 @@ namespace uapi-sdk-csharp.Model
         /// <param name="list">热榜条目列表。</param>
         /// <param name="snapshotTime">时光机模式返回的快照实际时间戳（毫秒）。当前热榜模式下通常不返回。</param>
         /// <param name="type">type</param>
-        /// <param name="updateTime">热榜更新时间。时光机模式下对应返回快照的更新时间。</param>
+        /// <param name="updateTime">热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。</param>
         [JsonConstructor]
         public GetMiscHotboard200ResponseOneOf(Option<List<GetMiscHotboard200ResponseOneOfListInner>?> list = default, Option<int?> snapshotTime = default, Option<string?> type = default, Option<string?> updateTime = default)
         {
@@ -100,10 +100,10 @@ namespace uapi-sdk-csharp.Model
         public Option<string?> UpdateTimeOption { get; private set; }
 
         /// <summary>
-        /// 热榜更新时间。时光机模式下对应返回快照的更新时间。
+        /// 热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。
         /// </summary>
-        /// <value>热榜更新时间。时光机模式下对应返回快照的更新时间。</value>
-        /* <example>2026-03-20 21:39:16</example> */
+        /// <value>热榜更新时间，UTC 时间（ISO 8601 格式，以 Z 结尾）。时光机模式下对应返回快照的更新时间。</value>
+        /* <example>2026-03-20T21:39:16.000Z</example> */
         [JsonPropertyName("update_time")]
         public string? UpdateTime { get { return this.UpdateTimeOption; } set { this.UpdateTimeOption = new(value); } }
 

@@ -39,10 +39,11 @@ namespace uapi-sdk-csharp.Model
         /// <param name="includeNearby">是否开启前后最近节日查询。</param>
         /// <param name="month">月视图查询参数。month 模式下为 YYYY-MM，其余模式下为空字符串。</param>
         /// <param name="nearbyLimit">前后最近节日返回数量上限。</param>
+        /// <param name="region">节假日地区：CN（中国大陆）或 HK（香港）。</param>
         /// <param name="timezone">实际生效的时区。</param>
         /// <param name="year">年视图查询参数。year 模式下为 YYYY，其余模式下为空字符串。</param>
         [JsonConstructor]
-        public GetMiscHolidayCalendar200ResponseQuery(Option<string?> date = default, Option<bool?> excludePast = default, Option<string?> holidayType = default, Option<bool?> includeNearby = default, Option<string?> month = default, Option<int?> nearbyLimit = default, Option<string?> timezone = default, Option<string?> year = default)
+        public GetMiscHolidayCalendar200ResponseQuery(Option<string?> date = default, Option<bool?> excludePast = default, Option<string?> holidayType = default, Option<bool?> includeNearby = default, Option<string?> month = default, Option<int?> nearbyLimit = default, Option<string?> region = default, Option<string?> timezone = default, Option<string?> year = default)
         {
             DateOption = date;
             ExcludePastOption = excludePast;
@@ -50,6 +51,7 @@ namespace uapi-sdk-csharp.Model
             IncludeNearbyOption = includeNearby;
             MonthOption = month;
             NearbyLimitOption = nearbyLimit;
+            RegionOption = region;
             TimezoneOption = timezone;
             YearOption = year;
             OnCreated();
@@ -147,6 +149,21 @@ namespace uapi-sdk-csharp.Model
         public int? NearbyLimit { get { return this.NearbyLimitOption; } set { this.NearbyLimitOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Region
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> RegionOption { get; private set; }
+
+        /// <summary>
+        /// 节假日地区：CN（中国大陆）或 HK（香港）。
+        /// </summary>
+        /// <value>节假日地区：CN（中国大陆）或 HK（香港）。</value>
+        /* <example>CN</example> */
+        [JsonPropertyName("region")]
+        public string? Region { get { return this.RegionOption; } set { this.RegionOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Timezone
         /// </summary>
         [JsonIgnore]
@@ -189,6 +206,7 @@ namespace uapi-sdk-csharp.Model
             sb.Append("  IncludeNearby: ").Append(IncludeNearby).Append("\n");
             sb.Append("  Month: ").Append(Month).Append("\n");
             sb.Append("  NearbyLimit: ").Append(NearbyLimit).Append("\n");
+            sb.Append("  Region: ").Append(Region).Append("\n");
             sb.Append("  Timezone: ").Append(Timezone).Append("\n");
             sb.Append("  Year: ").Append(Year).Append("\n");
             sb.Append("}\n");
@@ -234,6 +252,7 @@ namespace uapi-sdk-csharp.Model
             Option<bool?> includeNearby = default;
             Option<string?> month = default;
             Option<int?> nearbyLimit = default;
+            Option<string?> region = default;
             Option<string?> timezone = default;
             Option<string?> year = default;
 
@@ -270,6 +289,9 @@ namespace uapi-sdk-csharp.Model
                         case "nearby_limit":
                             nearbyLimit = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
                             break;
+                        case "region":
+                            region = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "timezone":
                             timezone = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -300,13 +322,16 @@ namespace uapi-sdk-csharp.Model
             if (nearbyLimit.IsSet && nearbyLimit.Value == null)
                 throw new ArgumentNullException(nameof(nearbyLimit), "Property is not nullable for class GetMiscHolidayCalendar200ResponseQuery.");
 
+            if (region.IsSet && region.Value == null)
+                throw new ArgumentNullException(nameof(region), "Property is not nullable for class GetMiscHolidayCalendar200ResponseQuery.");
+
             if (timezone.IsSet && timezone.Value == null)
                 throw new ArgumentNullException(nameof(timezone), "Property is not nullable for class GetMiscHolidayCalendar200ResponseQuery.");
 
             if (year.IsSet && year.Value == null)
                 throw new ArgumentNullException(nameof(year), "Property is not nullable for class GetMiscHolidayCalendar200ResponseQuery.");
 
-            return new GetMiscHolidayCalendar200ResponseQuery(date, excludePast, holidayType, includeNearby, month, nearbyLimit, timezone, year);
+            return new GetMiscHolidayCalendar200ResponseQuery(date, excludePast, holidayType, includeNearby, month, nearbyLimit, region, timezone, year);
         }
 
         /// <summary>
@@ -342,6 +367,9 @@ namespace uapi-sdk-csharp.Model
             if (getMiscHolidayCalendar200ResponseQuery.MonthOption.IsSet && getMiscHolidayCalendar200ResponseQuery.Month == null)
                 throw new ArgumentNullException(nameof(getMiscHolidayCalendar200ResponseQuery.Month), "Property is required for class GetMiscHolidayCalendar200ResponseQuery.");
 
+            if (getMiscHolidayCalendar200ResponseQuery.RegionOption.IsSet && getMiscHolidayCalendar200ResponseQuery.Region == null)
+                throw new ArgumentNullException(nameof(getMiscHolidayCalendar200ResponseQuery.Region), "Property is required for class GetMiscHolidayCalendar200ResponseQuery.");
+
             if (getMiscHolidayCalendar200ResponseQuery.TimezoneOption.IsSet && getMiscHolidayCalendar200ResponseQuery.Timezone == null)
                 throw new ArgumentNullException(nameof(getMiscHolidayCalendar200ResponseQuery.Timezone), "Property is required for class GetMiscHolidayCalendar200ResponseQuery.");
 
@@ -365,6 +393,9 @@ namespace uapi-sdk-csharp.Model
 
             if (getMiscHolidayCalendar200ResponseQuery.NearbyLimitOption.IsSet)
                 writer.WriteNumber("nearby_limit", getMiscHolidayCalendar200ResponseQuery.NearbyLimitOption.Value!.Value);
+
+            if (getMiscHolidayCalendar200ResponseQuery.RegionOption.IsSet)
+                writer.WriteString("region", getMiscHolidayCalendar200ResponseQuery.Region);
 
             if (getMiscHolidayCalendar200ResponseQuery.TimezoneOption.IsSet)
                 writer.WriteString("timezone", getMiscHolidayCalendar200ResponseQuery.Timezone);

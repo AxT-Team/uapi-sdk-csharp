@@ -33,7 +33,7 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostSensitiveWordQuickCheckRequest" /> class.
         /// </summary>
-        /// <param name="text">需要检测的文本内容。支持简体和繁体中文。</param>
+        /// <param name="text">需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。</param>
         [JsonConstructor]
         public PostSensitiveWordQuickCheckRequest(string text)
         {
@@ -44,9 +44,9 @@ namespace uapi-sdk-csharp.Model
         partial void OnCreated();
 
         /// <summary>
-        /// 需要检测的文本内容。支持简体和繁体中文。
+        /// 需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。
         /// </summary>
-        /// <value>需要检测的文本内容。支持简体和繁体中文。</value>
+        /// <value>需要检测的文本内容。支持简体和繁体中文。单次请求文本上限为 256KB（按 UTF-8 编码字节数计，纯中文约 8.7 万字），超出将返回 413 错误。</value>
         /* <example>这是一段友善的、不包含任何违禁词的文本。</example> */
         [JsonPropertyName("text")]
         public string Text { get; set; }

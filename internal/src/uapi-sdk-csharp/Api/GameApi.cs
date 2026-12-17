@@ -57,6 +57,29 @@ namespace uapi-sdk-csharp.Api
         Task<IGetGameEpicFreeApiResponse?> GetGameEpicFreeOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// 查询 MC 基岩版服务器
+        /// </summary>
+        /// <remarks>
+        /// 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="server">基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetGameMinecraftBedrockstatusApiResponse"/>&gt;</returns>
+        Task<IGetGameMinecraftBedrockstatusApiResponse> GetGameMinecraftBedrockstatusAsync(string server, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 查询 MC 基岩版服务器
+        /// </summary>
+        /// <remarks>
+        /// 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+        /// </remarks>
+        /// <param name="server">基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetGameMinecraftBedrockstatusApiResponse"/>?&gt;</returns>
+        Task<IGetGameMinecraftBedrockstatusApiResponse?> GetGameMinecraftBedrockstatusOrDefaultAsync(string server, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// 查询 MC 曾用名
         /// </summary>
         /// <remarks>
@@ -246,6 +269,30 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetGameMinecraftBedrockstatusApiResponse"/>
+    /// </summary>
+    public interface IGetGameMinecraftBedrockstatusApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus200Response?>, IBadRequest<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus400Response?>, IInternalServerError<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus500Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
 
         /// <summary>
         /// Returns true if the response is 500 InternalServerError
@@ -475,6 +522,26 @@ namespace uapi-sdk-csharp.Api
         internal void ExecuteOnErrorGetGameEpicFree(Exception exception)
         {
             OnErrorGetGameEpicFree?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetGameMinecraftBedrockstatus;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetGameMinecraftBedrockstatus;
+
+        internal void ExecuteOnGetGameMinecraftBedrockstatus(GameApi.GetGameMinecraftBedrockstatusApiResponse apiResponse)
+        {
+            OnGetGameMinecraftBedrockstatus?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetGameMinecraftBedrockstatus(Exception exception)
+        {
+            OnErrorGetGameMinecraftBedrockstatus?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -896,6 +963,329 @@ namespace uapi-sdk-csharp.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryInternalServerError([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetGameEpicFree500Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetGameMinecraftBedrockstatus(ref string server);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="server"></param>
+        /// <returns></returns>
+        private void ValidateGetGameMinecraftBedrockstatus(string server)
+        {
+            if (server == null)
+                throw new ArgumentNullException(nameof(server));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="server"></param>
+        private void AfterGetGameMinecraftBedrockstatusDefaultImplementation(IGetGameMinecraftBedrockstatusApiResponse apiResponseLocalVar, string server)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetGameMinecraftBedrockstatus(ref suppressDefaultLog, apiResponseLocalVar, server);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="server"></param>
+        partial void AfterGetGameMinecraftBedrockstatus(ref bool suppressDefaultLog, IGetGameMinecraftBedrockstatusApiResponse apiResponseLocalVar, string server);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="server"></param>
+        private void OnErrorGetGameMinecraftBedrockstatusDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string server)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetGameMinecraftBedrockstatus(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, server);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="server"></param>
+        partial void OnErrorGetGameMinecraftBedrockstatus(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string server);
+
+        /// <summary>
+        /// 查询 MC 基岩版服务器 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+        /// </summary>
+        /// <param name="server">基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetGameMinecraftBedrockstatusApiResponse"/>&gt;</returns>
+        public async Task<IGetGameMinecraftBedrockstatusApiResponse?> GetGameMinecraftBedrockstatusOrDefaultAsync(string server, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetGameMinecraftBedrockstatusAsync(server, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 查询 MC 基岩版服务器 想实时监控 Minecraft 基岩版（Bedrock Edition）服务器的状态吗？由于基岩版采用了与 Java 版完全不同的底层网络通信协议（RakNet），这与 Java 版的查询截然不同。这个接口专门为您解决基岩版服务器的测速与监控需求。  ## 功能概述 只需提供基岩版服务器地址（域名或 IP），即可实时获取其在线状态。除了常规的在线人数、最大人数、协议版本外，还会返回基岩版特有的**双行 MOTD**（主标题与副标题）、**游戏模式**（如 Survival）以及服务端唯一的 **GUID**。  **离线与缺省字段处理** 当目标服务器离线或无法连通时，响应体中仅会返回 &#x60;online: false&#x60;，其余字段均会被自动省略。请务必在前端代码中做好对应字段的判空处理。  **延迟与测速** 响应中的 &#x60;latency_ms&#x60; 代表的是云端接口服务器到目标服务器的网络测速耗时，该数值仅供参考，并不代表最终用户直连该服务器时的真实游戏延迟。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="server">基岩版服务器的地址，支持域名或 IP:端口 的格式。若省略端口，则默认使用基岩版的标准端口 19132。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetGameMinecraftBedrockstatusApiResponse"/>&gt;</returns>
+        public async Task<IGetGameMinecraftBedrockstatusApiResponse> GetGameMinecraftBedrockstatusAsync(string server, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetGameMinecraftBedrockstatus(server);
+
+                FormatGetGameMinecraftBedrockstatus(ref server);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/game/minecraft/bedrockstatus"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/game/minecraft/bedrockstatus");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    parseQueryStringLocalVar["server"] = ClientUtils.ParameterToString(server);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetGameMinecraftBedrockstatusApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetGameMinecraftBedrockstatusApiResponse>();
+                        GetGameMinecraftBedrockstatusApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/game/minecraft/bedrockstatus", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetGameMinecraftBedrockstatusDefaultImplementation(apiResponseLocalVar, server);
+
+                        Events.ExecuteOnGetGameMinecraftBedrockstatus(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetGameMinecraftBedrockstatusDefaultImplementation(e, "/game/minecraft/bedrockstatus", uriBuilderLocalVar.Path, server);
+                Events.ExecuteOnErrorGetGameMinecraftBedrockstatus(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetGameMinecraftBedrockstatusApiResponse"/>
+        /// </summary>
+        public partial class GetGameMinecraftBedrockstatusApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetGameMinecraftBedrockstatusApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetGameMinecraftBedrockstatusApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetGameMinecraftBedrockstatusApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetGameMinecraftBedrockstatusApiResponse(ILogger<GetGameMinecraftBedrockstatusApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetGameMinecraftBedrockstatusApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetGameMinecraftBedrockstatusApiResponse(ILogger<GetGameMinecraftBedrockstatusApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus400Response? BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus400Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus400Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus500Response? InternalServerError()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus500Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetGameMinecraftBedrockstatus500Response? result)
             {
                 result = null;
 

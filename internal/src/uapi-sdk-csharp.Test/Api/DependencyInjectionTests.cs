@@ -76,6 +76,12 @@ namespace uapi-sdk-csharp.Test.Api
             var aIGCApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IAIGCApi>();
             Assert.True(aIGCApi.HttpClient.BaseAddress != null);
 
+            var aIModelsApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IAIModelsApi>();
+            Assert.True(aIModelsApi.HttpClient.BaseAddress != null);
+
+            var billingApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IBillingApi>();
+            Assert.True(billingApi.HttpClient.BaseAddress != null);
+
             var clipzyApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IClipzyApi>();
             Assert.True(clipzyApi.HttpClient.BaseAddress != null);
 
@@ -87,6 +93,9 @@ namespace uapi-sdk-csharp.Test.Api
 
             var dictionaryApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IDictionaryApi>();
             Assert.True(dictionaryApi.HttpClient.BaseAddress != null);
+
+            var foodApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IFoodApi>();
+            Assert.True(foodApi.HttpClient.BaseAddress != null);
 
             var gameApi = _hostUsingConfigureWithAClient.Services.GetRequiredService<IGameApi>();
             Assert.True(gameApi.HttpClient.BaseAddress != null);
@@ -134,6 +143,12 @@ namespace uapi-sdk-csharp.Test.Api
             var aIGCApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IAIGCApi>();
             Assert.True(aIGCApi.HttpClient.BaseAddress != null);
 
+            var aIModelsApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IAIModelsApi>();
+            Assert.True(aIModelsApi.HttpClient.BaseAddress != null);
+
+            var billingApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IBillingApi>();
+            Assert.True(billingApi.HttpClient.BaseAddress != null);
+
             var clipzyApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IClipzyApi>();
             Assert.True(clipzyApi.HttpClient.BaseAddress != null);
 
@@ -145,6 +160,9 @@ namespace uapi-sdk-csharp.Test.Api
 
             var dictionaryApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IDictionaryApi>();
             Assert.True(dictionaryApi.HttpClient.BaseAddress != null);
+
+            var foodApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IFoodApi>();
+            Assert.True(foodApi.HttpClient.BaseAddress != null);
 
             var gameApi = _hostUsingConfigureWithoutAClient.Services.GetRequiredService<IGameApi>();
             Assert.True(gameApi.HttpClient.BaseAddress != null);
@@ -192,6 +210,12 @@ namespace uapi-sdk-csharp.Test.Api
             var aIGCApi = _hostUsingAddWithAClient.Services.GetRequiredService<IAIGCApi>();
             Assert.True(aIGCApi.HttpClient.BaseAddress != null);
             
+            var aIModelsApi = _hostUsingAddWithAClient.Services.GetRequiredService<IAIModelsApi>();
+            Assert.True(aIModelsApi.HttpClient.BaseAddress != null);
+            
+            var billingApi = _hostUsingAddWithAClient.Services.GetRequiredService<IBillingApi>();
+            Assert.True(billingApi.HttpClient.BaseAddress != null);
+            
             var clipzyApi = _hostUsingAddWithAClient.Services.GetRequiredService<IClipzyApi>();
             Assert.True(clipzyApi.HttpClient.BaseAddress != null);
             
@@ -203,6 +227,9 @@ namespace uapi-sdk-csharp.Test.Api
             
             var dictionaryApi = _hostUsingAddWithAClient.Services.GetRequiredService<IDictionaryApi>();
             Assert.True(dictionaryApi.HttpClient.BaseAddress != null);
+            
+            var foodApi = _hostUsingAddWithAClient.Services.GetRequiredService<IFoodApi>();
+            Assert.True(foodApi.HttpClient.BaseAddress != null);
             
             var gameApi = _hostUsingAddWithAClient.Services.GetRequiredService<IGameApi>();
             Assert.True(gameApi.HttpClient.BaseAddress != null);
@@ -250,6 +277,12 @@ namespace uapi-sdk-csharp.Test.Api
             var aIGCApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IAIGCApi>();
             Assert.True(aIGCApi.HttpClient.BaseAddress != null);
 
+            var aIModelsApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IAIModelsApi>();
+            Assert.True(aIModelsApi.HttpClient.BaseAddress != null);
+
+            var billingApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IBillingApi>();
+            Assert.True(billingApi.HttpClient.BaseAddress != null);
+
             var clipzyApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IClipzyApi>();
             Assert.True(clipzyApi.HttpClient.BaseAddress != null);
 
@@ -261,6 +294,9 @@ namespace uapi-sdk-csharp.Test.Api
 
             var dictionaryApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IDictionaryApi>();
             Assert.True(dictionaryApi.HttpClient.BaseAddress != null);
+
+            var foodApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IFoodApi>();
+            Assert.True(foodApi.HttpClient.BaseAddress != null);
 
             var gameApi = _hostUsingAddWithoutAClient.Services.GetRequiredService<IGameApi>();
             Assert.True(gameApi.HttpClient.BaseAddress != null);

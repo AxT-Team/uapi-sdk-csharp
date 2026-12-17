@@ -33,15 +33,32 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetNetworkWhois200ResponseOneOf1" /> class.
         /// </summary>
+        /// <param name="registered">域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。</param>
         /// <param name="whois">结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。</param>
         [JsonConstructor]
-        public GetNetworkWhois200ResponseOneOf1(Option<Object?> whois = default)
+        public GetNetworkWhois200ResponseOneOf1(Option<bool?> registered = default, Option<Object?> whois = default)
         {
+            RegisteredOption = registered;
             WhoisOption = whois;
             OnCreated();
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// Used to track the state of Registered
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> RegisteredOption { get; private set; }
+
+        /// <summary>
+        /// 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+        /// </summary>
+        /// <value>域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。</value>
+        /* <example>true</example> */
+        [JsonPropertyName("registered")]
+        public bool? Registered { get { return this.RegisteredOption; } set { this.RegisteredOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Whois
@@ -54,7 +71,7 @@ namespace uapi-sdk-csharp.Model
         /// 结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。
         /// </summary>
         /// <value>结构化 WHOIS 信息，返回经过解析的 JSON 对象，通常包含域名信息、注册商信息、注册人信息以及注册日期、更新时间、到期时间等字段。 有些字段会因域名注册局和隐私保护设置而有所不同噢。</value>
-        /* <example>{&quot;domain&quot;:{&quot;created_date&quot;:&quot;1997-09-15T04:00:00Z&quot;,&quot;created_date_in_time&quot;:&quot;1997-09-15T04:00:00Z&quot;,&quot;domain&quot;:&quot;google.com&quot;,&quot;expiration_date&quot;:&quot;2028-09-14T04:00:00Z&quot;,&quot;expiration_date_in_time&quot;:&quot;2028-09-14T04:00:00Z&quot;,&quot;extension&quot;:&quot;com&quot;,&quot;id&quot;:&quot;2138514_DOMAIN_COM-VRSN&quot;,&quot;name&quot;:&quot;google&quot;,&quot;name_servers&quot;:[&quot;ns1.google.com&quot;,&quot;ns2.google.com&quot;,&quot;ns3.google.com&quot;,&quot;ns4.google.com&quot;],&quot;punycode&quot;:&quot;google.com&quot;,&quot;status&quot;:[&quot;clientDeleteProhibited&quot;,&quot;clientTransferProhibited&quot;,&quot;clientUpdateProhibited&quot;,&quot;serverDeleteProhibited&quot;,&quot;serverTransferProhibited&quot;,&quot;serverUpdateProhibited&quot;],&quot;updated_date&quot;:&quot;2019-09-09T15:39:04Z&quot;,&quot;updated_date_in_time&quot;:&quot;2019-09-09T15:39:04Z&quot;,&quot;whois_server&quot;:&quot;whois.markmonitor.com&quot;},&quot;registrant&quot;:{&quot;country&quot;:&quot;US&quot;,&quot;email&quot;:&quot;select request email form at https://domains.markmonitor.com/whois/google.com&quot;,&quot;organization&quot;:&quot;Google LLC&quot;},&quot;registrar&quot;:{&quot;email&quot;:&quot;abusecomplaints@markmonitor.com&quot;,&quot;id&quot;:&quot;292&quot;,&quot;name&quot;:&quot;MarkMonitor Inc.&quot;,&quot;phone&quot;:&quot;+1.2086851750&quot;,&quot;referral_url&quot;:&quot;http://www.markmonitor.com&quot;},&quot;technical&quot;:{&quot;email&quot;:&quot;select request email form at https://domains.markmonitor.com/whois/google.com&quot;}}</example> */
+        /* <example>{&quot;domain&quot;:{&quot;id&quot;:&quot;2138514_DOMAIN_COM-VRSN&quot;,&quot;domain&quot;:&quot;google.com&quot;,&quot;punycode&quot;:&quot;google.com&quot;,&quot;name&quot;:&quot;google&quot;,&quot;extension&quot;:&quot;com&quot;,&quot;whois_server&quot;:&quot;whois.markmonitor.com&quot;,&quot;status&quot;:[&quot;clientDeleteProhibited&quot;,&quot;clientTransferProhibited&quot;,&quot;clientUpdateProhibited&quot;,&quot;serverDeleteProhibited&quot;,&quot;serverTransferProhibited&quot;,&quot;serverUpdateProhibited&quot;],&quot;name_servers&quot;:[&quot;ns1.google.com&quot;,&quot;ns2.google.com&quot;,&quot;ns3.google.com&quot;,&quot;ns4.google.com&quot;],&quot;created_date&quot;:&quot;1997-09-15T04:00:00Z&quot;,&quot;created_date_in_time&quot;:&quot;1997-09-15T04:00:00Z&quot;,&quot;updated_date&quot;:&quot;2019-09-09T15:39:04Z&quot;,&quot;updated_date_in_time&quot;:&quot;2019-09-09T15:39:04Z&quot;,&quot;expiration_date&quot;:&quot;2028-09-14T04:00:00Z&quot;,&quot;expiration_date_in_time&quot;:&quot;2028-09-14T04:00:00Z&quot;},&quot;registrar&quot;:{&quot;id&quot;:&quot;292&quot;,&quot;name&quot;:&quot;MarkMonitor Inc.&quot;,&quot;phone&quot;:&quot;+1.2086851750&quot;,&quot;email&quot;:&quot;abusecomplaints@markmonitor.com&quot;,&quot;referral_url&quot;:&quot;http://www.markmonitor.com&quot;},&quot;registrant&quot;:{&quot;organization&quot;:&quot;Google LLC&quot;,&quot;country&quot;:&quot;US&quot;,&quot;email&quot;:&quot;select request email form at https://domains.markmonitor.com/whois/google.com&quot;},&quot;technical&quot;:{&quot;email&quot;:&quot;select request email form at https://domains.markmonitor.com/whois/google.com&quot;}}</example> */
         [JsonPropertyName("whois")]
         public Object? Whois { get { return this.WhoisOption; } set { this.WhoisOption = new(value); } }
 
@@ -66,6 +83,7 @@ namespace uapi-sdk-csharp.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GetNetworkWhois200ResponseOneOf1 {\n");
+            sb.Append("  Registered: ").Append(Registered).Append("\n");
             sb.Append("  Whois: ").Append(Whois).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -104,6 +122,7 @@ namespace uapi-sdk-csharp.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<bool?> registered = default;
             Option<Object?> whois = default;
 
             while (utf8JsonReader.Read())
@@ -121,6 +140,9 @@ namespace uapi-sdk-csharp.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "registered":
+                            registered = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "whois":
                             whois = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -130,10 +152,13 @@ namespace uapi-sdk-csharp.Model
                 }
             }
 
+            if (registered.IsSet && registered.Value == null)
+                throw new ArgumentNullException(nameof(registered), "Property is not nullable for class GetNetworkWhois200ResponseOneOf1.");
+
             if (whois.IsSet && whois.Value == null)
                 throw new ArgumentNullException(nameof(whois), "Property is not nullable for class GetNetworkWhois200ResponseOneOf1.");
 
-            return new GetNetworkWhois200ResponseOneOf1(whois);
+            return new GetNetworkWhois200ResponseOneOf1(registered, whois);
         }
 
         /// <summary>
@@ -162,6 +187,9 @@ namespace uapi-sdk-csharp.Model
         {
             if (getNetworkWhois200ResponseOneOf1.WhoisOption.IsSet && getNetworkWhois200ResponseOneOf1.Whois == null)
                 throw new ArgumentNullException(nameof(getNetworkWhois200ResponseOneOf1.Whois), "Property is required for class GetNetworkWhois200ResponseOneOf1.");
+
+            if (getNetworkWhois200ResponseOneOf1.RegisteredOption.IsSet)
+                writer.WriteBoolean("registered", getNetworkWhois200ResponseOneOf1.RegisteredOption.Value!.Value);
 
             if (getNetworkWhois200ResponseOneOf1.WhoisOption.IsSet)
             {

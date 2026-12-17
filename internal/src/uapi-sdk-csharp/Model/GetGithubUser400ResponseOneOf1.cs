@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// GetGithubUser400ResponseOneOf1
+    /// 非法的作用域
     /// </summary>
     public partial class GetGithubUser400ResponseOneOf1 : IValidatableObject
     {

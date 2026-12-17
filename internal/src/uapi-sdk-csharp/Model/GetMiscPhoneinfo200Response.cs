@@ -33,12 +33,14 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetMiscPhoneinfo200Response" /> class.
         /// </summary>
+        /// <param name="areaCode">归属城市的固定电话区号，带前导 0 的字符串（如 &#x60;010&#x60;、&#x60;0755&#x60;）。直辖市统一返回北京 &#x60;010&#x60;、上海 &#x60;021&#x60;、天津 &#x60;022&#x60;、重庆 &#x60;023&#x60;；港澳台、特殊号段或无法识别城市时返回空字符串。</param>
         /// <param name="city">city</param>
         /// <param name="province">province</param>
         /// <param name="sp">运营商名称。</param>
         [JsonConstructor]
-        public GetMiscPhoneinfo200Response(Option<string?> city = default, Option<string?> province = default, Option<string?> sp = default)
+        public GetMiscPhoneinfo200Response(Option<string?> areaCode = default, Option<string?> city = default, Option<string?> province = default, Option<string?> sp = default)
         {
+            AreaCodeOption = areaCode;
             CityOption = city;
             ProvinceOption = province;
             SpOption = sp;
@@ -46,6 +48,21 @@ namespace uapi-sdk-csharp.Model
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// Used to track the state of AreaCode
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> AreaCodeOption { get; private set; }
+
+        /// <summary>
+        /// 归属城市的固定电话区号，带前导 0 的字符串（如 &#x60;010&#x60;、&#x60;0755&#x60;）。直辖市统一返回北京 &#x60;010&#x60;、上海 &#x60;021&#x60;、天津 &#x60;022&#x60;、重庆 &#x60;023&#x60;；港澳台、特殊号段或无法识别城市时返回空字符串。
+        /// </summary>
+        /// <value>归属城市的固定电话区号，带前导 0 的字符串（如 &#x60;010&#x60;、&#x60;0755&#x60;）。直辖市统一返回北京 &#x60;010&#x60;、上海 &#x60;021&#x60;、天津 &#x60;022&#x60;、重庆 &#x60;023&#x60;；港澳台、特殊号段或无法识别城市时返回空字符串。</value>
+        /* <example>0755</example> */
+        [JsonPropertyName("area_code")]
+        public string? AreaCode { get { return this.AreaCodeOption; } set { this.AreaCodeOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of City
@@ -98,6 +115,7 @@ namespace uapi-sdk-csharp.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GetMiscPhoneinfo200Response {\n");
+            sb.Append("  AreaCode: ").Append(AreaCode).Append("\n");
             sb.Append("  City: ").Append(City).Append("\n");
             sb.Append("  Province: ").Append(Province).Append("\n");
             sb.Append("  Sp: ").Append(Sp).Append("\n");
@@ -138,6 +156,7 @@ namespace uapi-sdk-csharp.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> areaCode = default;
             Option<string?> city = default;
             Option<string?> province = default;
             Option<string?> sp = default;
@@ -157,6 +176,9 @@ namespace uapi-sdk-csharp.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "area_code":
+                            areaCode = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "city":
                             city = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -172,6 +194,9 @@ namespace uapi-sdk-csharp.Model
                 }
             }
 
+            if (areaCode.IsSet && areaCode.Value == null)
+                throw new ArgumentNullException(nameof(areaCode), "Property is not nullable for class GetMiscPhoneinfo200Response.");
+
             if (city.IsSet && city.Value == null)
                 throw new ArgumentNullException(nameof(city), "Property is not nullable for class GetMiscPhoneinfo200Response.");
 
@@ -181,7 +206,7 @@ namespace uapi-sdk-csharp.Model
             if (sp.IsSet && sp.Value == null)
                 throw new ArgumentNullException(nameof(sp), "Property is not nullable for class GetMiscPhoneinfo200Response.");
 
-            return new GetMiscPhoneinfo200Response(city, province, sp);
+            return new GetMiscPhoneinfo200Response(areaCode, city, province, sp);
         }
 
         /// <summary>
@@ -208,6 +233,9 @@ namespace uapi-sdk-csharp.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, GetMiscPhoneinfo200Response getMiscPhoneinfo200Response, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (getMiscPhoneinfo200Response.AreaCodeOption.IsSet && getMiscPhoneinfo200Response.AreaCode == null)
+                throw new ArgumentNullException(nameof(getMiscPhoneinfo200Response.AreaCode), "Property is required for class GetMiscPhoneinfo200Response.");
+
             if (getMiscPhoneinfo200Response.CityOption.IsSet && getMiscPhoneinfo200Response.City == null)
                 throw new ArgumentNullException(nameof(getMiscPhoneinfo200Response.City), "Property is required for class GetMiscPhoneinfo200Response.");
 
@@ -216,6 +244,9 @@ namespace uapi-sdk-csharp.Model
 
             if (getMiscPhoneinfo200Response.SpOption.IsSet && getMiscPhoneinfo200Response.Sp == null)
                 throw new ArgumentNullException(nameof(getMiscPhoneinfo200Response.Sp), "Property is required for class GetMiscPhoneinfo200Response.");
+
+            if (getMiscPhoneinfo200Response.AreaCodeOption.IsSet)
+                writer.WriteString("area_code", getMiscPhoneinfo200Response.AreaCode);
 
             if (getMiscPhoneinfo200Response.CityOption.IsSet)
                 writer.WriteString("city", getMiscPhoneinfo200Response.City);

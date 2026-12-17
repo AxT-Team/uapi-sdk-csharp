@@ -805,7 +805,7 @@ namespace uapi-sdk-csharp.Model
                             tname = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "ugc_season":
-                            ugcSeason = new Option<GetSocialBilibiliVideoinfo200ResponseUgcSeason?>(JsonSerializer.Deserialize<GetSocialBilibiliVideoinfo200ResponseUgcSeason>(ref utf8JsonReader, jsonSerializerOptions));
+                            ugcSeason = new Option<GetSocialBilibiliVideoinfo200ResponseUgcSeason?>(JsonSerializer.Deserialize<GetSocialBilibiliVideoinfo200ResponseUgcSeason>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "videos":
                             videos = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
@@ -909,6 +909,9 @@ namespace uapi-sdk-csharp.Model
             if (tname.IsSet && tname.Value == null)
                 throw new ArgumentNullException(nameof(tname), "Property is not nullable for class GetSocialBilibiliVideoinfo200Response.");
 
+            if (ugcSeason.IsSet && ugcSeason.Value == null)
+                throw new ArgumentNullException(nameof(ugcSeason), "Property is not nullable for class GetSocialBilibiliVideoinfo200Response.");
+
             if (videos.IsSet && videos.Value == null)
                 throw new ArgumentNullException(nameof(videos), "Property is not nullable for class GetSocialBilibiliVideoinfo200Response.");
 
@@ -986,6 +989,9 @@ namespace uapi-sdk-csharp.Model
 
             if (getSocialBilibiliVideoinfo200Response.TnameOption.IsSet && getSocialBilibiliVideoinfo200Response.Tname == null)
                 throw new ArgumentNullException(nameof(getSocialBilibiliVideoinfo200Response.Tname), "Property is required for class GetSocialBilibiliVideoinfo200Response.");
+
+            if (getSocialBilibiliVideoinfo200Response.UgcSeasonOption.IsSet && getSocialBilibiliVideoinfo200Response.UgcSeason == null)
+                throw new ArgumentNullException(nameof(getSocialBilibiliVideoinfo200Response.UgcSeason), "Property is required for class GetSocialBilibiliVideoinfo200Response.");
 
             if (getSocialBilibiliVideoinfo200Response.AidOption.IsSet)
                 writer.WriteNumber("aid", getSocialBilibiliVideoinfo200Response.AidOption.Value!.Value);
@@ -1099,13 +1105,10 @@ namespace uapi-sdk-csharp.Model
                 writer.WriteString("tname", getSocialBilibiliVideoinfo200Response.Tname);
 
             if (getSocialBilibiliVideoinfo200Response.UgcSeasonOption.IsSet)
-                if (getSocialBilibiliVideoinfo200Response.UgcSeasonOption.Value != null)
-                {
-                    writer.WritePropertyName("ugc_season");
-                    JsonSerializer.Serialize(writer, getSocialBilibiliVideoinfo200Response.UgcSeason, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("ugc_season");
+            {
+                writer.WritePropertyName("ugc_season");
+                JsonSerializer.Serialize(writer, getSocialBilibiliVideoinfo200Response.UgcSeason, jsonSerializerOptions);
+            }
             if (getSocialBilibiliVideoinfo200Response.VideosOption.IsSet)
                 writer.WriteNumber("videos", getSocialBilibiliVideoinfo200Response.VideosOption.Value!.Value);
         }

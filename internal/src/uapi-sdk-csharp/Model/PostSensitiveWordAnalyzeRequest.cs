@@ -33,23 +33,47 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostSensitiveWordAnalyzeRequest" /> class.
         /// </summary>
-        /// <param name="keywords">要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。</param>
+        /// <param name="keyword">要分析的单个关键词。最长 1,000 字符。</param>
+        /// <param name="keywords">待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。</param>
         [JsonConstructor]
-        public PostSensitiveWordAnalyzeRequest(List<string> keywords)
+        public PostSensitiveWordAnalyzeRequest(Option<string?> keyword = default, Option<List<string>?> keywords = default)
         {
-            Keywords = keywords;
+            KeywordOption = keyword;
+            KeywordsOption = keywords;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// 要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。
+        /// Used to track the state of Keyword
         /// </summary>
-        /// <value>要分析的关键词列表，单次最多100个。单条关键词最多1,000字符，总字符数最多20,000。</value>
-        /* <example>[&quot;喵&quot;,&quot;cnm&quot;,&quot;ccb&quot;]</example> */
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> KeywordOption { get; private set; }
+
+        /// <summary>
+        /// 要分析的单个关键词。最长 1,000 字符。
+        /// </summary>
+        /// <value>要分析的单个关键词。最长 1,000 字符。</value>
+        /* <example>喵</example> */
+        [JsonPropertyName("keyword")]
+        public string? Keyword { get { return this.KeywordOption; } set { this.KeywordOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Keywords
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> KeywordsOption { get; private set; }
+
+        /// <summary>
+        /// 待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。
+        /// </summary>
+        /// <value>待分析的关键词列表（兼容批量模式，单条最多 1000 字符，整次请求合计最多 20000 字符；若同时传入 keyword 则优先使用 keyword）。</value>
+        /* <example>[&quot;示例关键词1&quot;,&quot;示例关键词2&quot;]</example> */
         [JsonPropertyName("keywords")]
-        public List<string> Keywords { get; set; }
+        public List<string>? Keywords { get { return this.KeywordsOption; } set { this.KeywordsOption = new(value); } }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -59,6 +83,7 @@ namespace uapi-sdk-csharp.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class PostSensitiveWordAnalyzeRequest {\n");
+            sb.Append("  Keyword: ").Append(Keyword).Append("\n");
             sb.Append("  Keywords: ").Append(Keywords).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -71,6 +96,12 @@ namespace uapi-sdk-csharp.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Keyword (string) maxLength
+            if (this.Keyword != null && this.Keyword.Length > 1000)
+            {
+                yield return new ValidationResult("Invalid value for Keyword, length must be less than 1000.", new [] { "Keyword" });
+            }
+
             yield break;
         }
     }
@@ -97,6 +128,7 @@ namespace uapi-sdk-csharp.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<string?> keyword = default;
             Option<List<string>?> keywords = default;
 
             while (utf8JsonReader.Read())
@@ -114,6 +146,9 @@ namespace uapi-sdk-csharp.Model
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "keyword":
+                            keyword = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "keywords":
                             keywords = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -123,13 +158,13 @@ namespace uapi-sdk-csharp.Model
                 }
             }
 
-            if (!keywords.IsSet)
-                throw new ArgumentException("Property is required for class PostSensitiveWordAnalyzeRequest.", nameof(keywords));
+            if (keyword.IsSet && keyword.Value == null)
+                throw new ArgumentNullException(nameof(keyword), "Property is not nullable for class PostSensitiveWordAnalyzeRequest.");
 
             if (keywords.IsSet && keywords.Value == null)
                 throw new ArgumentNullException(nameof(keywords), "Property is not nullable for class PostSensitiveWordAnalyzeRequest.");
 
-            return new PostSensitiveWordAnalyzeRequest(keywords.Value!);
+            return new PostSensitiveWordAnalyzeRequest(keyword, keywords);
         }
 
         /// <summary>
@@ -156,11 +191,20 @@ namespace uapi-sdk-csharp.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (postSensitiveWordAnalyzeRequest.Keywords == null)
+            if (postSensitiveWordAnalyzeRequest.KeywordOption.IsSet && postSensitiveWordAnalyzeRequest.Keyword == null)
+                throw new ArgumentNullException(nameof(postSensitiveWordAnalyzeRequest.Keyword), "Property is required for class PostSensitiveWordAnalyzeRequest.");
+
+            if (postSensitiveWordAnalyzeRequest.KeywordsOption.IsSet && postSensitiveWordAnalyzeRequest.Keywords == null)
                 throw new ArgumentNullException(nameof(postSensitiveWordAnalyzeRequest.Keywords), "Property is required for class PostSensitiveWordAnalyzeRequest.");
 
-            writer.WritePropertyName("keywords");
-            JsonSerializer.Serialize(writer, postSensitiveWordAnalyzeRequest.Keywords, jsonSerializerOptions);
+            if (postSensitiveWordAnalyzeRequest.KeywordOption.IsSet)
+                writer.WriteString("keyword", postSensitiveWordAnalyzeRequest.Keyword);
+
+            if (postSensitiveWordAnalyzeRequest.KeywordsOption.IsSet)
+            {
+                writer.WritePropertyName("keywords");
+                JsonSerializer.Serialize(writer, postSensitiveWordAnalyzeRequest.Keywords, jsonSerializerOptions);
+            }
         }
     }
 }

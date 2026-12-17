@@ -33,15 +33,32 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetNetworkWhois200ResponseOneOf" /> class.
         /// </summary>
+        /// <param name="registered">域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。</param>
         /// <param name="whois">WHOIS 原始文本，返回未经处理的原始 WHOIS 查询结果文本。</param>
         [JsonConstructor]
-        public GetNetworkWhois200ResponseOneOf(Option<string?> whois = default)
+        public GetNetworkWhois200ResponseOneOf(Option<bool?> registered = default, Option<string?> whois = default)
         {
+            RegisteredOption = registered;
             WhoisOption = whois;
             OnCreated();
         }
 
         partial void OnCreated();
+
+        /// <summary>
+        /// Used to track the state of Registered
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> RegisteredOption { get; private set; }
+
+        /// <summary>
+        /// 域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。
+        /// </summary>
+        /// <value>域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。</value>
+        /* <example>true</example> */
+        [JsonPropertyName("registered")]
+        public bool? Registered { get { return this.RegisteredOption; } set { this.RegisteredOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Whois
@@ -69,6 +86,7 @@ Registrar WHOIS Server: whois.markmonitor.com
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GetNetworkWhois200ResponseOneOf {\n");
+            sb.Append("  Registered: ").Append(Registered).Append("\n");
             sb.Append("  Whois: ").Append(Whois).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -107,6 +125,7 @@ Registrar WHOIS Server: whois.markmonitor.com
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
+            Option<bool?> registered = default;
             Option<string?> whois = default;
 
             while (utf8JsonReader.Read())
@@ -124,6 +143,9 @@ Registrar WHOIS Server: whois.markmonitor.com
 
                     switch (localVarJsonPropertyName)
                     {
+                        case "registered":
+                            registered = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "whois":
                             whois = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -133,10 +155,13 @@ Registrar WHOIS Server: whois.markmonitor.com
                 }
             }
 
+            if (registered.IsSet && registered.Value == null)
+                throw new ArgumentNullException(nameof(registered), "Property is not nullable for class GetNetworkWhois200ResponseOneOf.");
+
             if (whois.IsSet && whois.Value == null)
                 throw new ArgumentNullException(nameof(whois), "Property is not nullable for class GetNetworkWhois200ResponseOneOf.");
 
-            return new GetNetworkWhois200ResponseOneOf(whois);
+            return new GetNetworkWhois200ResponseOneOf(registered, whois);
         }
 
         /// <summary>
@@ -165,6 +190,9 @@ Registrar WHOIS Server: whois.markmonitor.com
         {
             if (getNetworkWhois200ResponseOneOf.WhoisOption.IsSet && getNetworkWhois200ResponseOneOf.Whois == null)
                 throw new ArgumentNullException(nameof(getNetworkWhois200ResponseOneOf.Whois), "Property is required for class GetNetworkWhois200ResponseOneOf.");
+
+            if (getNetworkWhois200ResponseOneOf.RegisteredOption.IsSet)
+                writer.WriteBoolean("registered", getNetworkWhois200ResponseOneOf.RegisteredOption.Value!.Value);
 
             if (getNetworkWhois200ResponseOneOf.WhoisOption.IsSet)
                 writer.WriteString("whois", getNetworkWhois200ResponseOneOf.Whois);

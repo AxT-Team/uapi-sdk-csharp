@@ -57,6 +57,83 @@ namespace uapi-sdk-csharp.Api
         Task<IGetSayingApiResponse?> GetSayingOrDefaultAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// 每日一言
+        /// </summary>
+        /// <remarks>
+        /// 返回与当前日期及调用凭证绑定的确定性每日语料。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingDailyApiResponse"/>&gt;</returns>
+        Task<IGetSayingDailyApiResponse> GetSayingDailyAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 每日一言
+        /// </summary>
+        /// <remarks>
+        /// 返回与当前日期及调用凭证绑定的确定性每日语料。
+        /// </remarks>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingDailyApiResponse"/>?&gt;</returns>
+        Task<IGetSayingDailyApiResponse?> GetSayingDailyOrDefaultAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 一言语料库目录
+        /// </summary>
+        /// <remarks>
+        /// 返回可用的语料库、分类与标签目录。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">按语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingListApiResponse"/>&gt;</returns>
+        Task<IGetSayingListApiResponse> GetSayingListAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 一言语料库目录
+        /// </summary>
+        /// <remarks>
+        /// 返回可用的语料库、分类与标签目录。
+        /// </remarks>
+        /// <param name="source">按语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingListApiResponse"/>?&gt;</returns>
+        Task<IGetSayingListApiResponse?> GetSayingListOrDefaultAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按当前时段推荐一言
+        /// </summary>
+        /// <remarks>
+        /// 根据当前时间段自动推荐贴合心境的语料。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingMomentApiResponse"/>&gt;</returns>
+        Task<IGetSayingMomentApiResponse> GetSayingMomentAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按当前时段推荐一言
+        /// </summary>
+        /// <remarks>
+        /// 根据当前时间段自动推荐贴合心境的语料。
+        /// </remarks>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingMomentApiResponse"/>?&gt;</returns>
+        Task<IGetSayingMomentApiResponse?> GetSayingMomentOrDefaultAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// 一言（随机/每日/场景/此刻）
         /// </summary>
         /// <remarks>
@@ -86,6 +163,58 @@ namespace uapi-sdk-csharp.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingRandomApiResponse"/>?&gt;</returns>
         Task<IGetSayingRandomApiResponse?> GetSayingRandomOrDefaultAsync(Option<string> mode = default, Option<string> scene = default, Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按场景推荐一言
+        /// </summary>
+        /// <remarks>
+        /// 根据传入的场景参数（scene）推荐匹配的语料。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene">推荐场景标识。 (optional)</param>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingRecommendApiResponse"/>&gt;</returns>
+        Task<IGetSayingRecommendApiResponse> GetSayingRecommendAsync(Option<string> scene = default, Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按场景推荐一言
+        /// </summary>
+        /// <remarks>
+        /// 根据传入的场景参数（scene）推荐匹配的语料。
+        /// </remarks>
+        /// <param name="scene">推荐场景标识。 (optional)</param>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingRecommendApiResponse"/>?&gt;</returns>
+        Task<IGetSayingRecommendApiResponse?> GetSayingRecommendOrDefaultAsync(Option<string> scene = default, Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按文本关键词匹配一言
+        /// </summary>
+        /// <remarks>
+        /// 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postSayingMatchRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostSayingMatchApiResponse"/>&gt;</returns>
+        Task<IPostSayingMatchApiResponse> PostSayingMatchAsync(PostSayingMatchRequest postSayingMatchRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 按文本关键词匹配一言
+        /// </summary>
+        /// <remarks>
+        /// 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+        /// </remarks>
+        /// <param name="postSayingMatchRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostSayingMatchApiResponse"/>?&gt;</returns>
+        Task<IPostSayingMatchApiResponse?> PostSayingMatchOrDefaultAsync(PostSayingMatchRequest postSayingMatchRequest, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -104,6 +233,42 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetSayingDailyApiResponse"/>
+    /// </summary>
+    public interface IGetSayingDailyApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetSayingDaily200Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetSayingListApiResponse"/>
+    /// </summary>
+    public interface IGetSayingListApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetSayingList200Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetSayingMomentApiResponse"/>
+    /// </summary>
+    public interface IGetSayingMomentApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetSayingMoment200Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
     }
 
     /// <summary>
@@ -128,6 +293,30 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsNotFound { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetSayingRecommendApiResponse"/>
+    /// </summary>
+    public interface IGetSayingRecommendApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.GetSayingRecommend200Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IPostSayingMatchApiResponse"/>
+    /// </summary>
+    public interface IPostSayingMatchApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostSayingMatch200Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
     }
 
     /// <summary>
@@ -158,6 +347,66 @@ namespace uapi-sdk-csharp.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetSayingDaily;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetSayingDaily;
+
+        internal void ExecuteOnGetSayingDaily(PoemApi.GetSayingDailyApiResponse apiResponse)
+        {
+            OnGetSayingDaily?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetSayingDaily(Exception exception)
+        {
+            OnErrorGetSayingDaily?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetSayingList;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetSayingList;
+
+        internal void ExecuteOnGetSayingList(PoemApi.GetSayingListApiResponse apiResponse)
+        {
+            OnGetSayingList?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetSayingList(Exception exception)
+        {
+            OnErrorGetSayingList?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetSayingMoment;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetSayingMoment;
+
+        internal void ExecuteOnGetSayingMoment(PoemApi.GetSayingMomentApiResponse apiResponse)
+        {
+            OnGetSayingMoment?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetSayingMoment(Exception exception)
+        {
+            OnErrorGetSayingMoment?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnGetSayingRandom;
 
         /// <summary>
@@ -173,6 +422,46 @@ namespace uapi-sdk-csharp.Api
         internal void ExecuteOnErrorGetSayingRandom(Exception exception)
         {
             OnErrorGetSayingRandom?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetSayingRecommend;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetSayingRecommend;
+
+        internal void ExecuteOnGetSayingRecommend(PoemApi.GetSayingRecommendApiResponse apiResponse)
+        {
+            OnGetSayingRecommend?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetSayingRecommend(Exception exception)
+        {
+            OnErrorGetSayingRecommend?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnPostSayingMatch;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorPostSayingMatch;
+
+        internal void ExecuteOnPostSayingMatch(PoemApi.PostSayingMatchApiResponse apiResponse)
+        {
+            OnPostSayingMatch?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorPostSayingMatch(Exception exception)
+        {
+            OnErrorPostSayingMatch?.Invoke(this, new ExceptionEventArgs(exception));
         }
     }
 
@@ -463,6 +752,802 @@ namespace uapi-sdk-csharp.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetSayingDaily(ref Option<string> source, ref Option<string> category, ref Option<string> tag);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        /// <returns></returns>
+        private void ValidateGetSayingDaily(Option<string> source, Option<string> category, Option<string> tag)
+        {
+            if (source.IsSet && source.Value == null)
+                throw new ArgumentNullException(nameof(source));
+
+            if (category.IsSet && category.Value == null)
+                throw new ArgumentNullException(nameof(category));
+
+            if (tag.IsSet && tag.Value == null)
+                throw new ArgumentNullException(nameof(tag));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void AfterGetSayingDailyDefaultImplementation(IGetSayingDailyApiResponse apiResponseLocalVar, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetSayingDaily(ref suppressDefaultLog, apiResponseLocalVar, source, category, tag);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void AfterGetSayingDaily(ref bool suppressDefaultLog, IGetSayingDailyApiResponse apiResponseLocalVar, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void OnErrorGetSayingDailyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetSayingDaily(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, source, category, tag);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void OnErrorGetSayingDaily(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// 每日一言 返回与当前日期及调用凭证绑定的确定性每日语料。
+        /// </summary>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingDailyApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingDailyApiResponse?> GetSayingDailyOrDefaultAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetSayingDailyAsync(source, category, tag, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 每日一言 返回与当前日期及调用凭证绑定的确定性每日语料。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingDailyApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingDailyApiResponse> GetSayingDailyAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetSayingDaily(source, category, tag);
+
+                FormatGetSayingDaily(ref source, ref category, ref tag);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/saying/daily"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/saying/daily");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (source.IsSet)
+                        parseQueryStringLocalVar["source"] = ClientUtils.ParameterToString(source.Value);
+
+                    if (category.IsSet)
+                        parseQueryStringLocalVar["category"] = ClientUtils.ParameterToString(category.Value);
+
+                    if (tag.IsSet)
+                        parseQueryStringLocalVar["tag"] = ClientUtils.ParameterToString(tag.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetSayingDailyApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetSayingDailyApiResponse>();
+                        GetSayingDailyApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/saying/daily", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetSayingDailyDefaultImplementation(apiResponseLocalVar, source, category, tag);
+
+                        Events.ExecuteOnGetSayingDaily(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetSayingDailyDefaultImplementation(e, "/saying/daily", uriBuilderLocalVar.Path, source, category, tag);
+                Events.ExecuteOnErrorGetSayingDaily(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetSayingDailyApiResponse"/>
+        /// </summary>
+        public partial class GetSayingDailyApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetSayingDailyApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetSayingDailyApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetSayingDailyApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingDailyApiResponse(ILogger<GetSayingDailyApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetSayingDailyApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingDailyApiResponse(ILogger<GetSayingDailyApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetSayingDaily200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetSayingDaily200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetSayingDaily200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetSayingList(ref Option<string> source);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="source"></param>
+        /// <returns></returns>
+        private void ValidateGetSayingList(Option<string> source)
+        {
+            if (source.IsSet && source.Value == null)
+                throw new ArgumentNullException(nameof(source));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        private void AfterGetSayingListDefaultImplementation(IGetSayingListApiResponse apiResponseLocalVar, Option<string> source)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetSayingList(ref suppressDefaultLog, apiResponseLocalVar, source);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        partial void AfterGetSayingList(ref bool suppressDefaultLog, IGetSayingListApiResponse apiResponseLocalVar, Option<string> source);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        private void OnErrorGetSayingListDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetSayingList(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, source);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        partial void OnErrorGetSayingList(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source);
+
+        /// <summary>
+        /// 一言语料库目录 返回可用的语料库、分类与标签目录。
+        /// </summary>
+        /// <param name="source">按语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingListApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingListApiResponse?> GetSayingListOrDefaultAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetSayingListAsync(source, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 一言语料库目录 返回可用的语料库、分类与标签目录。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">按语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingListApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingListApiResponse> GetSayingListAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetSayingList(source);
+
+                FormatGetSayingList(ref source);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/saying/list"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/saying/list");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (source.IsSet)
+                        parseQueryStringLocalVar["source"] = ClientUtils.ParameterToString(source.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetSayingListApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetSayingListApiResponse>();
+                        GetSayingListApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/saying/list", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetSayingListDefaultImplementation(apiResponseLocalVar, source);
+
+                        Events.ExecuteOnGetSayingList(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetSayingListDefaultImplementation(e, "/saying/list", uriBuilderLocalVar.Path, source);
+                Events.ExecuteOnErrorGetSayingList(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetSayingListApiResponse"/>
+        /// </summary>
+        public partial class GetSayingListApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetSayingListApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetSayingListApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetSayingListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingListApiResponse(ILogger<GetSayingListApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetSayingListApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingListApiResponse(ILogger<GetSayingListApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetSayingList200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetSayingList200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetSayingList200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetSayingMoment(ref Option<string> source, ref Option<string> category, ref Option<string> tag);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        /// <returns></returns>
+        private void ValidateGetSayingMoment(Option<string> source, Option<string> category, Option<string> tag)
+        {
+            if (source.IsSet && source.Value == null)
+                throw new ArgumentNullException(nameof(source));
+
+            if (category.IsSet && category.Value == null)
+                throw new ArgumentNullException(nameof(category));
+
+            if (tag.IsSet && tag.Value == null)
+                throw new ArgumentNullException(nameof(tag));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void AfterGetSayingMomentDefaultImplementation(IGetSayingMomentApiResponse apiResponseLocalVar, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetSayingMoment(ref suppressDefaultLog, apiResponseLocalVar, source, category, tag);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void AfterGetSayingMoment(ref bool suppressDefaultLog, IGetSayingMomentApiResponse apiResponseLocalVar, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void OnErrorGetSayingMomentDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetSayingMoment(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, source, category, tag);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void OnErrorGetSayingMoment(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// 按当前时段推荐一言 根据当前时间段自动推荐贴合心境的语料。
+        /// </summary>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingMomentApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingMomentApiResponse?> GetSayingMomentOrDefaultAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetSayingMomentAsync(source, category, tag, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 按当前时段推荐一言 根据当前时间段自动推荐贴合心境的语料。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingMomentApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingMomentApiResponse> GetSayingMomentAsync(Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetSayingMoment(source, category, tag);
+
+                FormatGetSayingMoment(ref source, ref category, ref tag);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/saying/moment"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/saying/moment");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (source.IsSet)
+                        parseQueryStringLocalVar["source"] = ClientUtils.ParameterToString(source.Value);
+
+                    if (category.IsSet)
+                        parseQueryStringLocalVar["category"] = ClientUtils.ParameterToString(category.Value);
+
+                    if (tag.IsSet)
+                        parseQueryStringLocalVar["tag"] = ClientUtils.ParameterToString(tag.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetSayingMomentApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetSayingMomentApiResponse>();
+                        GetSayingMomentApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/saying/moment", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetSayingMomentDefaultImplementation(apiResponseLocalVar, source, category, tag);
+
+                        Events.ExecuteOnGetSayingMoment(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetSayingMomentDefaultImplementation(e, "/saying/moment", uriBuilderLocalVar.Path, source, category, tag);
+                Events.ExecuteOnErrorGetSayingMoment(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetSayingMomentApiResponse"/>
+        /// </summary>
+        public partial class GetSayingMomentApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetSayingMomentApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetSayingMomentApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetSayingMomentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingMomentApiResponse(ILogger<GetSayingMomentApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetSayingMomentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingMomentApiResponse(ILogger<GetSayingMomentApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetSayingMoment200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetSayingMoment200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetSayingMoment200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
                 }
 
                 return result != null;
@@ -839,6 +1924,547 @@ namespace uapi-sdk-csharp.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetSayingRecommend(ref Option<string> scene, ref Option<string> source, ref Option<string> category, ref Option<string> tag);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="scene"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        /// <returns></returns>
+        private void ValidateGetSayingRecommend(Option<string> scene, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            if (scene.IsSet && scene.Value == null)
+                throw new ArgumentNullException(nameof(scene));
+
+            if (source.IsSet && source.Value == null)
+                throw new ArgumentNullException(nameof(source));
+
+            if (category.IsSet && category.Value == null)
+                throw new ArgumentNullException(nameof(category));
+
+            if (tag.IsSet && tag.Value == null)
+                throw new ArgumentNullException(nameof(tag));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="scene"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void AfterGetSayingRecommendDefaultImplementation(IGetSayingRecommendApiResponse apiResponseLocalVar, Option<string> scene, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetSayingRecommend(ref suppressDefaultLog, apiResponseLocalVar, scene, source, category, tag);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="scene"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void AfterGetSayingRecommend(ref bool suppressDefaultLog, IGetSayingRecommendApiResponse apiResponseLocalVar, Option<string> scene, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="scene"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        private void OnErrorGetSayingRecommendDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> scene, Option<string> source, Option<string> category, Option<string> tag)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetSayingRecommend(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, scene, source, category, tag);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="scene"></param>
+        /// <param name="source"></param>
+        /// <param name="category"></param>
+        /// <param name="tag"></param>
+        partial void OnErrorGetSayingRecommend(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> scene, Option<string> source, Option<string> category, Option<string> tag);
+
+        /// <summary>
+        /// 按场景推荐一言 根据传入的场景参数（scene）推荐匹配的语料。
+        /// </summary>
+        /// <param name="scene">推荐场景标识。 (optional)</param>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingRecommendApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingRecommendApiResponse?> GetSayingRecommendOrDefaultAsync(Option<string> scene = default, Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetSayingRecommendAsync(scene, source, category, tag, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 按场景推荐一言 根据传入的场景参数（scene）推荐匹配的语料。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="scene">推荐场景标识。 (optional)</param>
+        /// <param name="source">语料库来源过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="category">语料分类过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="tag">语料标签过滤，支持逗号分隔多个值。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetSayingRecommendApiResponse"/>&gt;</returns>
+        public async Task<IGetSayingRecommendApiResponse> GetSayingRecommendAsync(Option<string> scene = default, Option<string> source = default, Option<string> category = default, Option<string> tag = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetSayingRecommend(scene, source, category, tag);
+
+                FormatGetSayingRecommend(ref scene, ref source, ref category, ref tag);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/saying/recommend"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/saying/recommend");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (scene.IsSet)
+                        parseQueryStringLocalVar["scene"] = ClientUtils.ParameterToString(scene.Value);
+
+                    if (source.IsSet)
+                        parseQueryStringLocalVar["source"] = ClientUtils.ParameterToString(source.Value);
+
+                    if (category.IsSet)
+                        parseQueryStringLocalVar["category"] = ClientUtils.ParameterToString(category.Value);
+
+                    if (tag.IsSet)
+                        parseQueryStringLocalVar["tag"] = ClientUtils.ParameterToString(tag.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<GetSayingRecommendApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<GetSayingRecommendApiResponse>();
+                        GetSayingRecommendApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/saying/recommend", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetSayingRecommendDefaultImplementation(apiResponseLocalVar, scene, source, category, tag);
+
+                        Events.ExecuteOnGetSayingRecommend(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetSayingRecommendDefaultImplementation(e, "/saying/recommend", uriBuilderLocalVar.Path, scene, source, category, tag);
+                Events.ExecuteOnErrorGetSayingRecommend(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetSayingRecommendApiResponse"/>
+        /// </summary>
+        public partial class GetSayingRecommendApiResponse : uapi-sdk-csharp.Client.ApiResponse, IGetSayingRecommendApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<GetSayingRecommendApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetSayingRecommendApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingRecommendApiResponse(ILogger<GetSayingRecommendApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetSayingRecommendApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetSayingRecommendApiResponse(ILogger<GetSayingRecommendApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.GetSayingRecommend200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.GetSayingRecommend200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.GetSayingRecommend200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatPostSayingMatch(PostSayingMatchRequest postSayingMatchRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="postSayingMatchRequest"></param>
+        /// <returns></returns>
+        private void ValidatePostSayingMatch(PostSayingMatchRequest postSayingMatchRequest)
+        {
+            if (postSayingMatchRequest == null)
+                throw new ArgumentNullException(nameof(postSayingMatchRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="postSayingMatchRequest"></param>
+        private void AfterPostSayingMatchDefaultImplementation(IPostSayingMatchApiResponse apiResponseLocalVar, PostSayingMatchRequest postSayingMatchRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterPostSayingMatch(ref suppressDefaultLog, apiResponseLocalVar, postSayingMatchRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="postSayingMatchRequest"></param>
+        partial void AfterPostSayingMatch(ref bool suppressDefaultLog, IPostSayingMatchApiResponse apiResponseLocalVar, PostSayingMatchRequest postSayingMatchRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="postSayingMatchRequest"></param>
+        private void OnErrorPostSayingMatchDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PostSayingMatchRequest postSayingMatchRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorPostSayingMatch(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, postSayingMatchRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="postSayingMatchRequest"></param>
+        partial void OnErrorPostSayingMatch(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PostSayingMatchRequest postSayingMatchRequest);
+
+        /// <summary>
+        /// 按文本关键词匹配一言 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+        /// </summary>
+        /// <param name="postSayingMatchRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostSayingMatchApiResponse"/>&gt;</returns>
+        public async Task<IPostSayingMatchApiResponse?> PostSayingMatchOrDefaultAsync(PostSayingMatchRequest postSayingMatchRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await PostSayingMatchAsync(postSayingMatchRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 按文本关键词匹配一言 按输入文本对语料库进行关键词匹配评分并返回最相关的语料列表。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postSayingMatchRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostSayingMatchApiResponse"/>&gt;</returns>
+        public async Task<IPostSayingMatchApiResponse> PostSayingMatchAsync(PostSayingMatchRequest postSayingMatchRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidatePostSayingMatch(postSayingMatchRequest);
+
+                FormatPostSayingMatch(postSayingMatchRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/saying/match"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/saying/match");
+
+                    httpRequestMessageLocalVar.Content = (postSayingMatchRequest as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(postSayingMatchRequest, _jsonSerializerOptions));
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<PostSayingMatchApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<PostSayingMatchApiResponse>();
+                        PostSayingMatchApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/saying/match", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterPostSayingMatchDefaultImplementation(apiResponseLocalVar, postSayingMatchRequest);
+
+                        Events.ExecuteOnPostSayingMatch(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorPostSayingMatchDefaultImplementation(e, "/saying/match", uriBuilderLocalVar.Path, postSayingMatchRequest);
+                Events.ExecuteOnErrorPostSayingMatch(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="PostSayingMatchApiResponse"/>
+        /// </summary>
+        public partial class PostSayingMatchApiResponse : uapi-sdk-csharp.Client.ApiResponse, IPostSayingMatchApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<PostSayingMatchApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="PostSayingMatchApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostSayingMatchApiResponse(ILogger<PostSayingMatchApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="PostSayingMatchApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostSayingMatchApiResponse(ILogger<PostSayingMatchApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostSayingMatch200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostSayingMatch200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostSayingMatch200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
                 }
 
                 return result != null;

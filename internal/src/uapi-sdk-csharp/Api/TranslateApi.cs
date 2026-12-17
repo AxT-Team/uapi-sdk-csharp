@@ -145,7 +145,7 @@ namespace uapi-sdk-csharp.Api
     /// <summary>
     /// The <see cref="IPostAiTranslateApiResponse"/>
     /// </summary>
-    public interface IPostAiTranslateApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostAiTranslate200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostAiTranslate400Response?>, IUnauthorized<uapi-sdk-csharp.Model.PostAiTranslate401Response?>, ITooManyRequests<uapi-sdk-csharp.Model.PostAiTranslate429Response?>, IInternalServerError<uapi-sdk-csharp.Model.PostAiTranslate500Response?>
+    public interface IPostAiTranslateApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostAiTranslate200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostAiTranslate400Response?>, IUnauthorized<uapi-sdk-csharp.Model.PostAiTranslate401Response?>, IUnprocessableContent<uapi-sdk-csharp.Model.PostAiTranslate422Response?>, ITooManyRequests<uapi-sdk-csharp.Model.PostAiTranslate429Response?>, IInternalServerError<uapi-sdk-csharp.Model.PostAiTranslate500Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -164,6 +164,12 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
 
         /// <summary>
         /// Returns true if the response is 429 TooManyRequests
@@ -907,6 +913,44 @@ namespace uapi-sdk-csharp.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)401);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostAiTranslate422Response? UnprocessableContent()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnprocessableContent
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostAiTranslate422Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnprocessableContent([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostAiTranslate422Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnprocessableContent();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)422);
                 }
 
                 return result != null;

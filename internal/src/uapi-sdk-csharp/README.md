@@ -6,12 +6,12 @@ Create a config.yaml file similar to what is below, then run the following power
 
 ```yaml
 generatorName: csharp
-inputSpec: C:\Users\Shuakami_Projects\darf\uapi-sdk\openapi.yaml
+inputSpec: /home/ubuntu/repos/uapi-audit/uapi-sdk-generator/openapi.yaml
 outputDir: out
 
 # https://openapi-generator.tech/docs/generators/csharp
 additionalProperties:
-  packageGuid: '{89FC0AC7-8B84-4F40-97E4-496D7F92C46E}'
+  packageGuid: '{2A0AACB9-0243-4A41-B2FF-10C52AF1FC8C}'
 
 # https://openapi-generator.tech/docs/integrations/#github-integration
 # gitHost:

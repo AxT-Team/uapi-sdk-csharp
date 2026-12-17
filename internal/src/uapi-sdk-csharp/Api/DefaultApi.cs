@@ -80,6 +80,29 @@ namespace uapi-sdk-csharp.Api
         Task<IGetSensitiveWordAnalyzeQueryApiResponse?> GetSensitiveWordAnalyzeQueryOrDefaultAsync(string keyword, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// 在线运行代码
+        /// </summary>
+        /// <remarks>
+        /// 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postExecutionRunRequest">包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostExecutionRunApiResponse"/>&gt;</returns>
+        Task<IPostExecutionRunApiResponse> PostExecutionRunAsync(PostExecutionRunRequest postExecutionRunRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 在线运行代码
+        /// </summary>
+        /// <remarks>
+        /// 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+        /// </remarks>
+        /// <param name="postExecutionRunRequest">包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostExecutionRunApiResponse"/>?&gt;</returns>
+        Task<IPostExecutionRunApiResponse?> PostExecutionRunOrDefaultAsync(PostExecutionRunRequest postExecutionRunRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// 智能搜索
         /// </summary>
         /// <remarks>
@@ -106,10 +129,10 @@ namespace uapi-sdk-csharp.Api
         /// 分析敏感词
         /// </summary>
         /// <remarks>
-        /// 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+        /// 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。</param>
+        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPostSensitiveWordAnalyzeApiResponse"/>&gt;</returns>
         Task<IPostSensitiveWordAnalyzeApiResponse> PostSensitiveWordAnalyzeAsync(PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest, System.Threading.CancellationToken cancellationToken = default);
@@ -118,9 +141,9 @@ namespace uapi-sdk-csharp.Api
         /// 分析敏感词
         /// </summary>
         /// <remarks>
-        /// 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+        /// 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
         /// </remarks>
-        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。</param>
+        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPostSensitiveWordAnalyzeApiResponse"/>?&gt;</returns>
         Task<IPostSensitiveWordAnalyzeApiResponse?> PostSensitiveWordAnalyzeOrDefaultAsync(PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest, System.Threading.CancellationToken cancellationToken = default);
@@ -183,6 +206,42 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsUnauthorized { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IPostExecutionRunApiResponse"/>
+    /// </summary>
+    public interface IPostExecutionRunApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostExecutionRun200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostExecutionRun400Response?>, IContentTooLarge<uapi-sdk-csharp.Model.PostExecutionRun413Response?>, IServiceUnavailable<uapi-sdk-csharp.Model.PostExecutionRun503Response?>, IGatewayTimeout<uapi-sdk-csharp.Model.PostExecutionRun504Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+
+        /// <summary>
+        /// Returns true if the response is 504 GatewayTimeout
+        /// </summary>
+        /// <returns></returns>
+        bool IsGatewayTimeout { get; }
     }
 
     /// <summary>
@@ -254,7 +313,7 @@ namespace uapi-sdk-csharp.Api
     /// <summary>
     /// The <see cref="IPostSensitiveWordQuickCheckApiResponse"/>
     /// </summary>
-    public interface IPostSensitiveWordQuickCheckApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostTextAnalyze400Response?>
+    public interface IPostSensitiveWordQuickCheckApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostTextAnalyze400Response?>, IContentTooLarge<uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck413Response?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -267,6 +326,12 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <returns></returns>
         bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
     }
 
     /// <summary>
@@ -312,6 +377,26 @@ namespace uapi-sdk-csharp.Api
         internal void ExecuteOnErrorGetSensitiveWordAnalyzeQuery(Exception exception)
         {
             OnErrorGetSensitiveWordAnalyzeQuery?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnPostExecutionRun;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorPostExecutionRun;
+
+        internal void ExecuteOnPostExecutionRun(DefaultApi.PostExecutionRunApiResponse apiResponse)
+        {
+            OnPostExecutionRun?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorPostExecutionRun(Exception exception)
+        {
+            OnErrorPostExecutionRun?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -963,6 +1048,423 @@ namespace uapi-sdk-csharp.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatPostExecutionRun(PostExecutionRunRequest postExecutionRunRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="postExecutionRunRequest"></param>
+        /// <returns></returns>
+        private void ValidatePostExecutionRun(PostExecutionRunRequest postExecutionRunRequest)
+        {
+            if (postExecutionRunRequest == null)
+                throw new ArgumentNullException(nameof(postExecutionRunRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="postExecutionRunRequest"></param>
+        private void AfterPostExecutionRunDefaultImplementation(IPostExecutionRunApiResponse apiResponseLocalVar, PostExecutionRunRequest postExecutionRunRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterPostExecutionRun(ref suppressDefaultLog, apiResponseLocalVar, postExecutionRunRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="postExecutionRunRequest"></param>
+        partial void AfterPostExecutionRun(ref bool suppressDefaultLog, IPostExecutionRunApiResponse apiResponseLocalVar, PostExecutionRunRequest postExecutionRunRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="postExecutionRunRequest"></param>
+        private void OnErrorPostExecutionRunDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PostExecutionRunRequest postExecutionRunRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorPostExecutionRun(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, postExecutionRunRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="postExecutionRunRequest"></param>
+        partial void OnErrorPostExecutionRun(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PostExecutionRunRequest postExecutionRunRequest);
+
+        /// <summary>
+        /// 在线运行代码 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+        /// </summary>
+        /// <param name="postExecutionRunRequest">包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostExecutionRunApiResponse"/>&gt;</returns>
+        public async Task<IPostExecutionRunApiResponse?> PostExecutionRunOrDefaultAsync(PostExecutionRunRequest postExecutionRunRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await PostExecutionRunAsync(postExecutionRunRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 在线运行代码 想给你的编程学习网站、算法刷题平台或者聊天机器人加一个“在线运行代码”的功能？这个接口为你提供了一个安全、隔离的云端代码执行环境。  ## 功能概述 提交一段源代码，指定对应的编程语言（支持 Python、JS、C/C++、Go 等），系统会在云端沙盒中编译并执行它，随后返回完整的标准输出（&#x60;stdout&#x60;）、标准错误（&#x60;stderr&#x60;）以及程序的运行耗时和退出状态。  **灵活的输入控制** 你可以通过 &#x60;stdin&#x60; 参数，向用户程序传递所需的标准输入流，完美支持算法题的用例测试场景。  **安全受控的网络策略** 代码默认在断网的封闭环境下运行（&#x60;offline&#x60; 模式）。如果用户的代码需要拉取外部数据，你可以开启 &#x60;public&#x60; 模式，并严格限制允许访问的公网主机（如 &#x60;api.github.com&#x60;）和端口，从根源上杜绝恶意网络探测；也可以使用 &#x60;internal&#x60; 模式自由访问网络。  **第三方库运行包** 通过 &#x60;packs&#x60; 参数可以为代码加载常用第三方库（如 Python 的 &#x60;requests&#x60;、Node 的 &#x60;axios&#x60; 等），开箱即用，无需安装。  ## 使用须知 &gt; [!IMPORTANT] &gt; 接口返回 HTTP &#x60;200&#x60; 仅仅代表“云端成功接收并跑完了这个任务”，**并不代表用户的代码成功运行**。请务必在前端业务逻辑中，严格依靠响应体内的 &#x60;status&#x60; 字段来判断结果（&#x60;success&#x60; 为成功，其余可能为 &#x60;compile_error&#x60;、&#x60;runtime_error&#x60; 或 &#x60;timeout&#x60;）。  **容量限制**： - 传入的源代码（&#x60;code&#x60;）以及标准输入（&#x60;stdin&#x60;）最大均不可超过 65536 字节（按 UTF-8 编码计算）。 - 执行超时时间最高可设置为 30000 毫秒（30秒）。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="postExecutionRunRequest">包含了编程语言、源代码主体及各项执行策略参数。必须采用严格 JSON 格式校验。</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostExecutionRunApiResponse"/>&gt;</returns>
+        public async Task<IPostExecutionRunApiResponse> PostExecutionRunAsync(PostExecutionRunRequest postExecutionRunRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidatePostExecutionRun(postExecutionRunRequest);
+
+                FormatPostExecutionRun(postExecutionRunRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/execution/run"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/execution/run");
+
+                    httpRequestMessageLocalVar.Content = (postExecutionRunRequest as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(postExecutionRunRequest, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = (BearerToken) await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<PostExecutionRunApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<PostExecutionRunApiResponse>();
+                        PostExecutionRunApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/execution/run", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterPostExecutionRunDefaultImplementation(apiResponseLocalVar, postExecutionRunRequest);
+
+                        Events.ExecuteOnPostExecutionRun(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorPostExecutionRunDefaultImplementation(e, "/execution/run", uriBuilderLocalVar.Path, postExecutionRunRequest);
+                Events.ExecuteOnErrorPostExecutionRun(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="PostExecutionRunApiResponse"/>
+        /// </summary>
+        public partial class PostExecutionRunApiResponse : uapi-sdk-csharp.Client.ApiResponse, IPostExecutionRunApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<PostExecutionRunApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="PostExecutionRunApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostExecutionRunApiResponse(ILogger<PostExecutionRunApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="PostExecutionRunApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostExecutionRunApiResponse(ILogger<PostExecutionRunApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostExecutionRun200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostExecutionRun200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostExecutionRun200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostExecutionRun400Response? BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostExecutionRun400Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostExecutionRun400Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostExecutionRun413Response? ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostExecutionRun413Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostExecutionRun413Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostExecutionRun503Response? ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostExecutionRun503Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostExecutionRun503Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public bool IsGatewayTimeout => 504 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 504 GatewayTimeout
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostExecutionRun504Response? GatewayTimeout()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsGatewayTimeout
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostExecutionRun504Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 504 GatewayTimeout and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryGatewayTimeout([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostExecutionRun504Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = GatewayTimeout();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)504);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatPostSearchAggregate(PostSearchAggregateRequest postSearchAggregateRequest);
 
         /// <summary>
@@ -1429,9 +1931,9 @@ namespace uapi-sdk-csharp.Api
         partial void OnErrorPostSensitiveWordAnalyze(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest);
 
         /// <summary>
-        /// 分析敏感词 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+        /// 分析敏感词 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
         /// </summary>
-        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。</param>
+        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPostSensitiveWordAnalyzeApiResponse"/>&gt;</returns>
         public async Task<IPostSensitiveWordAnalyzeApiResponse?> PostSensitiveWordAnalyzeOrDefaultAsync(PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest, System.Threading.CancellationToken cancellationToken = default)
@@ -1447,10 +1949,10 @@ namespace uapi-sdk-csharp.Api
         }
 
         /// <summary>
-        /// 分析敏感词 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
+        /// 分析敏感词 分析单个或多个关键词的敏感程度，返回标准化风险标签与置信度结果。  ## 功能概述  - **风险分析**: 结合文本内容给出语义层面的风险判断。 - **响应稳定**: 兼顾高频调用场景下的处理效率和响应速度。 - **并发支持**: 支持批量并发处理，单次最多可分析100个关键词。 - **输入限制**: 单条关键词最多 1,000 字符，总字符数最多 20,000。 - **标准标签**: 返回 &#x60;label&#x60; 字段，明确区分 &#x60;sensitive&#x60; 与 &#x60;normal&#x60;。 - **分类清晰**: 返回 &#x60;category&#x60; 字段，用于标识具体风险类别。 - **置信度输出**: 返回 &#x60;confidence&#x60; 字段，范围为0.0到1.0。  ## 响应字段说明  | 字段 | 类型 | 说明 | |- -- -- -|- -- -- -|- -- -- -| | &#x60;results&#x60; | array | 分析结果对象的数组。 | | &#x60;results[].k&#x60; | string | 您在请求中提供的原始关键词。 | | &#x60;results[].label&#x60; | string | 核心判断字段：&#x60;sensitive&#x60;(敏感)、&#x60;normal&#x60;(正常)。 | | &#x60;results[].category&#x60; | string | 风险分类：&#x60;safe&#x60;(安全)、&#x60;threat&#x60;(威胁)、&#x60;porn&#x60;(色情)、&#x60;fraud&#x60;(欺诈)、&#x60;insult&#x60;(辱骂)、&#x60;political&#x60;(政治敏感)。 | | &#x60;results[].confidence&#x60; | number | 当前分类的置信度，范围0.0到1.0。 | | &#x60;total&#x60; | integer | 本次请求成功分析的关键词总数。 |       
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词列表 &#x60;keywords&#x60; 的 JSON 对象。单条关键词最多 1,000 字符，总字符数最多 20,000。</param>
+        /// <param name="postSensitiveWordAnalyzeRequest">包含待检测关键词 &#x60;keyword&#x60; 的 JSON 对象。最长 1,000 字符。</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPostSensitiveWordAnalyzeApiResponse"/>&gt;</returns>
         public async Task<IPostSensitiveWordAnalyzeApiResponse> PostSensitiveWordAnalyzeAsync(PostSensitiveWordAnalyzeRequest postSensitiveWordAnalyzeRequest, System.Threading.CancellationToken cancellationToken = default)
@@ -2013,6 +2515,44 @@ namespace uapi-sdk-csharp.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck413Response? ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck413Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostSensitiveWordQuickCheck413Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
                 }
 
                 return result != null;

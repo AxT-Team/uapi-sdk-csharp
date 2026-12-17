@@ -92,7 +92,7 @@ namespace uapi-sdk-csharp.Model
         /// 图片本身的基础信息。
         /// </summary>
         /// <value>图片本身的基础信息。</value>
-        /* <example>{&quot;height&quot;:720,&quot;width&quot;:1280}</example> */
+        /* <example>{&quot;width&quot;:1280,&quot;height&quot;:720}</example> */
         [JsonPropertyName("image")]
         public Object? Image { get { return this.ImageOption; } set { this.ImageOption = new(value); } }
 
@@ -202,7 +202,7 @@ namespace uapi-sdk-csharp.Model
         /// 识别结果的统计摘要。
         /// </summary>
         /// <value>识别结果的统计摘要。</value>
-        /* <example>{&quot;block_count&quot;:1,&quot;line_count&quot;:2}</example> */
+        /* <example>{&quot;line_count&quot;:2,&quot;block_count&quot;:1}</example> */
         [JsonPropertyName("summary")]
         public Object? Summary { get { return this.SummaryOption; } set { this.SummaryOption = new(value); } }
 

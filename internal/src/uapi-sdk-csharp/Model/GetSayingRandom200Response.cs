@@ -33,34 +33,34 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GetSayingRandom200Response" /> class.
         /// </summary>
-        /// <param name="random"></param>
-        public GetSayingRandom200Response(Random random)
+        /// <param name="getSayingRandom200ResponseOneOf"></param>
+        public GetSayingRandom200Response(GetSayingRandom200ResponseOneOf getSayingRandom200ResponseOneOf)
         {
-            Random = random;
+            GetSayingRandom200ResponseOneOf = getSayingRandom200ResponseOneOf;
             OnCreated();
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="GetSayingRandom200Response" /> class.
         /// </summary>
-        /// <param name="dailyRecommendMoment"></param>
-        public GetSayingRandom200Response(DailyRecommendMoment dailyRecommendMoment)
+        /// <param name="getSayingRandom200ResponseOneOf1"></param>
+        public GetSayingRandom200Response(GetSayingRandom200ResponseOneOf1 getSayingRandom200ResponseOneOf1)
         {
-            DailyRecommendMoment = dailyRecommendMoment;
+            GetSayingRandom200ResponseOneOf1 = getSayingRandom200ResponseOneOf1;
             OnCreated();
         }
 
         partial void OnCreated();
 
         /// <summary>
-        /// Gets or Sets Random
+        /// Gets or Sets GetSayingRandom200ResponseOneOf
         /// </summary>
-        public Random? Random { get; set; }
+        public GetSayingRandom200ResponseOneOf? GetSayingRandom200ResponseOneOf { get; set; }
 
         /// <summary>
-        /// Gets or Sets DailyRecommendMoment
+        /// Gets or Sets GetSayingRandom200ResponseOneOf1
         /// </summary>
-        public DailyRecommendMoment? DailyRecommendMoment { get; set; }
+        public GetSayingRandom200ResponseOneOf1? GetSayingRandom200ResponseOneOf1 { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -107,8 +107,8 @@ namespace uapi-sdk-csharp.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Random? random = default;
-            DailyRecommendMoment? dailyRecommendMoment = default;
+            GetSayingRandom200ResponseOneOf? getSayingRandom200ResponseOneOf = default;
+            GetSayingRandom200ResponseOneOf1? getSayingRandom200ResponseOneOf1 = default;
 
             Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
             while (utf8JsonReaderOneOf.Read())
@@ -121,11 +121,11 @@ namespace uapi-sdk-csharp.Model
 
                 if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
                 {
-                    Utf8JsonReader utf8JsonReaderRandom = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Random?>(ref utf8JsonReaderRandom, jsonSerializerOptions, out random);
+                    Utf8JsonReader utf8JsonReaderGetSayingRandom200ResponseOneOf = utf8JsonReader;
+                    ClientUtils.TryDeserialize<GetSayingRandom200ResponseOneOf?>(ref utf8JsonReaderGetSayingRandom200ResponseOneOf, jsonSerializerOptions, out getSayingRandom200ResponseOneOf);
 
-                    Utf8JsonReader utf8JsonReaderDailyRecommendMoment = utf8JsonReader;
-                    ClientUtils.TryDeserialize<DailyRecommendMoment?>(ref utf8JsonReaderDailyRecommendMoment, jsonSerializerOptions, out dailyRecommendMoment);
+                    Utf8JsonReader utf8JsonReaderGetSayingRandom200ResponseOneOf1 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<GetSayingRandom200ResponseOneOf1?>(ref utf8JsonReaderGetSayingRandom200ResponseOneOf1, jsonSerializerOptions, out getSayingRandom200ResponseOneOf1);
                 }
             }
 
@@ -150,11 +150,11 @@ namespace uapi-sdk-csharp.Model
                 }
             }
 
-            if (random != null)
-                return new GetSayingRandom200Response(random);
+            if (getSayingRandom200ResponseOneOf != null)
+                return new GetSayingRandom200Response(getSayingRandom200ResponseOneOf);
 
-            if (dailyRecommendMoment != null)
-                return new GetSayingRandom200Response(dailyRecommendMoment);
+            if (getSayingRandom200ResponseOneOf1 != null)
+                return new GetSayingRandom200Response(getSayingRandom200ResponseOneOf1);
 
             throw new JsonException();
         }

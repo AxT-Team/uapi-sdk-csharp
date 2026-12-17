@@ -313,7 +313,7 @@ namespace uapi-sdk-csharp.Model
                             folder = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "hots":
-                            hots = new Option<List<Object>?>(JsonSerializer.Deserialize<List<Object>>(ref utf8JsonReader, jsonSerializerOptions));
+                            hots = new Option<List<Object>?>(JsonSerializer.Deserialize<List<Object>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "notice":
                             notice = new Option<Object?>(JsonSerializer.Deserialize<Object>(ref utf8JsonReader, jsonSerializerOptions));
@@ -338,6 +338,9 @@ namespace uapi-sdk-csharp.Model
                     }
                 }
             }
+
+            if (hots.IsSet && hots.Value == null)
+                throw new ArgumentNullException(nameof(hots), "Property is not nullable for class GetSocialBilibiliReplies200Response.");
 
             if (page.IsSet && page.Value == null)
                 throw new ArgumentNullException(nameof(page), "Property is not nullable for class GetSocialBilibiliReplies200Response.");
@@ -375,6 +378,9 @@ namespace uapi-sdk-csharp.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, GetSocialBilibiliReplies200Response getSocialBilibiliReplies200Response, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (getSocialBilibiliReplies200Response.HotsOption.IsSet && getSocialBilibiliReplies200Response.Hots == null)
+                throw new ArgumentNullException(nameof(getSocialBilibiliReplies200Response.Hots), "Property is required for class GetSocialBilibiliReplies200Response.");
+
             if (getSocialBilibiliReplies200Response.PageOption.IsSet && getSocialBilibiliReplies200Response.Page == null)
                 throw new ArgumentNullException(nameof(getSocialBilibiliReplies200Response.Page), "Property is required for class GetSocialBilibiliReplies200Response.");
 
@@ -414,13 +420,10 @@ namespace uapi-sdk-csharp.Model
                 else
                     writer.WriteNull("folder");
             if (getSocialBilibiliReplies200Response.HotsOption.IsSet)
-                if (getSocialBilibiliReplies200Response.HotsOption.Value != null)
-                {
-                    writer.WritePropertyName("hots");
-                    JsonSerializer.Serialize(writer, getSocialBilibiliReplies200Response.Hots, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("hots");
+            {
+                writer.WritePropertyName("hots");
+                JsonSerializer.Serialize(writer, getSocialBilibiliReplies200Response.Hots, jsonSerializerOptions);
+            }
             if (getSocialBilibiliReplies200Response.NoticeOption.IsSet)
                 if (getSocialBilibiliReplies200Response.NoticeOption.Value != null)
                 {

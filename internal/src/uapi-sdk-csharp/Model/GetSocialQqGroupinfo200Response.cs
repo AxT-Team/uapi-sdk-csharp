@@ -44,7 +44,8 @@ namespace uapi-sdk-csharp.Model
         /// <param name="groupId">群号</param>
         /// <param name="groupMemo">群公告/简介（可选）</param>
         /// <param name="groupName">群名称</param>
-        /// <param name="joinUrl">加群链接（QR码URL）</param>
+        /// <param name="joinQrcode">加群二维码图片 URL（内容同 &#x60;join_url&#x60;）</param>
+        /// <param name="joinUrl">加群链接</param>
         /// <param name="lastUpdated">最后更新时间（ISO 8601格式）</param>
         /// <param name="maxMemberCount">最大成员数</param>
         /// <param name="memberCount">当前成员数</param>
@@ -52,7 +53,7 @@ namespace uapi-sdk-csharp.Model
         /// <param name="ownerUin">群主QQ号（可选）</param>
         /// <param name="tag">群标签</param>
         [JsonConstructor]
-        public GetSocialQqGroupinfo200Response(Option<int?> activeMemberNum = default, Option<string?> avatarUrl = default, Option<string?> certText = default, Option<int?> certType = default, Option<int?> createTime = default, Option<string?> createTimeStr = default, Option<string?> description = default, Option<int?> groupGrade = default, Option<string?> groupId = default, Option<string?> groupMemo = default, Option<string?> groupName = default, Option<string?> joinUrl = default, Option<string?> lastUpdated = default, Option<int?> maxMemberCount = default, Option<int?> memberCount = default, Option<string?> ownerUid = default, Option<string?> ownerUin = default, Option<string?> tag = default)
+        public GetSocialQqGroupinfo200Response(Option<int?> activeMemberNum = default, Option<string?> avatarUrl = default, Option<string?> certText = default, Option<int?> certType = default, Option<int?> createTime = default, Option<string?> createTimeStr = default, Option<string?> description = default, Option<int?> groupGrade = default, Option<string?> groupId = default, Option<string?> groupMemo = default, Option<string?> groupName = default, Option<string?> joinQrcode = default, Option<string?> joinUrl = default, Option<string?> lastUpdated = default, Option<int?> maxMemberCount = default, Option<int?> memberCount = default, Option<string?> ownerUid = default, Option<string?> ownerUin = default, Option<string?> tag = default)
         {
             ActiveMemberNumOption = activeMemberNum;
             AvatarUrlOption = avatarUrl;
@@ -65,6 +66,7 @@ namespace uapi-sdk-csharp.Model
             GroupIdOption = groupId;
             GroupMemoOption = groupMemo;
             GroupNameOption = groupName;
+            JoinQrcodeOption = joinQrcode;
             JoinUrlOption = joinUrl;
             LastUpdatedOption = lastUpdated;
             MaxMemberCountOption = maxMemberCount;
@@ -243,6 +245,21 @@ namespace uapi-sdk-csharp.Model
         public string? GroupName { get { return this.GroupNameOption; } set { this.GroupNameOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of JoinQrcode
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> JoinQrcodeOption { get; private set; }
+
+        /// <summary>
+        /// 加群二维码图片 URL（内容同 &#x60;join_url&#x60;）
+        /// </summary>
+        /// <value>加群二维码图片 URL（内容同 &#x60;join_url&#x60;）</value>
+        /* <example>https://uapis.cn/api/v1/image/qrcode?size&#x3D;256&amp;text&#x3D;https%3A%2F%2Fqun.qq.com%2Funiversal-share%2Fshare%3Fac%3D1%26svctype%3D5%26tempid%3Dh5_group_info%26busi_data%3DeyJncm91cENvZGUiOiI1MjYzNTcyNjUifQ%253D%253D</example> */
+        [JsonPropertyName("join_qrcode")]
+        public string? JoinQrcode { get { return this.JoinQrcodeOption; } set { this.JoinQrcodeOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of JoinUrl
         /// </summary>
         [JsonIgnore]
@@ -250,10 +267,10 @@ namespace uapi-sdk-csharp.Model
         public Option<string?> JoinUrlOption { get; private set; }
 
         /// <summary>
-        /// 加群链接（QR码URL）
+        /// 加群链接
         /// </summary>
-        /// <value>加群链接（QR码URL）</value>
-        /* <example>http://qm.qq.com/cgi-bin/qm/qr?_wv&#x3D;1027&amp;k&#x3D;xxx&amp;group_code&#x3D;526357265</example> */
+        /// <value>加群链接</value>
+        /* <example>https://qun.qq.com/universal-share/share?ac&#x3D;1&amp;svctype&#x3D;5&amp;tempid&#x3D;h5_group_info&amp;busi_data&#x3D;eyJncm91cENvZGUiOiI1MjYzNTcyNjUifQ%3D%3D</example> */
         [JsonPropertyName("join_url")]
         public string? JoinUrl { get { return this.JoinUrlOption; } set { this.JoinUrlOption = new(value); } }
 
@@ -366,6 +383,7 @@ namespace uapi-sdk-csharp.Model
             sb.Append("  GroupId: ").Append(GroupId).Append("\n");
             sb.Append("  GroupMemo: ").Append(GroupMemo).Append("\n");
             sb.Append("  GroupName: ").Append(GroupName).Append("\n");
+            sb.Append("  JoinQrcode: ").Append(JoinQrcode).Append("\n");
             sb.Append("  JoinUrl: ").Append(JoinUrl).Append("\n");
             sb.Append("  LastUpdated: ").Append(LastUpdated).Append("\n");
             sb.Append("  MaxMemberCount: ").Append(MaxMemberCount).Append("\n");
@@ -421,6 +439,7 @@ namespace uapi-sdk-csharp.Model
             Option<string?> groupId = default;
             Option<string?> groupMemo = default;
             Option<string?> groupName = default;
+            Option<string?> joinQrcode = default;
             Option<string?> joinUrl = default;
             Option<string?> lastUpdated = default;
             Option<int?> maxMemberCount = default;
@@ -476,6 +495,9 @@ namespace uapi-sdk-csharp.Model
                             break;
                         case "group_name":
                             groupName = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
+                        case "join_qrcode":
+                            joinQrcode = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "join_url":
                             joinUrl = new Option<string?>(utf8JsonReader.GetString()!);
@@ -537,6 +559,9 @@ namespace uapi-sdk-csharp.Model
             if (groupName.IsSet && groupName.Value == null)
                 throw new ArgumentNullException(nameof(groupName), "Property is not nullable for class GetSocialQqGroupinfo200Response.");
 
+            if (joinQrcode.IsSet && joinQrcode.Value == null)
+                throw new ArgumentNullException(nameof(joinQrcode), "Property is not nullable for class GetSocialQqGroupinfo200Response.");
+
             if (joinUrl.IsSet && joinUrl.Value == null)
                 throw new ArgumentNullException(nameof(joinUrl), "Property is not nullable for class GetSocialQqGroupinfo200Response.");
 
@@ -558,7 +583,7 @@ namespace uapi-sdk-csharp.Model
             if (tag.IsSet && tag.Value == null)
                 throw new ArgumentNullException(nameof(tag), "Property is not nullable for class GetSocialQqGroupinfo200Response.");
 
-            return new GetSocialQqGroupinfo200Response(activeMemberNum, avatarUrl, certText, certType, createTime, createTimeStr, description, groupGrade, groupId, groupMemo, groupName, joinUrl, lastUpdated, maxMemberCount, memberCount, ownerUid, ownerUin, tag);
+            return new GetSocialQqGroupinfo200Response(activeMemberNum, avatarUrl, certText, certType, createTime, createTimeStr, description, groupGrade, groupId, groupMemo, groupName, joinQrcode, joinUrl, lastUpdated, maxMemberCount, memberCount, ownerUid, ownerUin, tag);
         }
 
         /// <summary>
@@ -605,6 +630,9 @@ namespace uapi-sdk-csharp.Model
 
             if (getSocialQqGroupinfo200Response.GroupNameOption.IsSet && getSocialQqGroupinfo200Response.GroupName == null)
                 throw new ArgumentNullException(nameof(getSocialQqGroupinfo200Response.GroupName), "Property is required for class GetSocialQqGroupinfo200Response.");
+
+            if (getSocialQqGroupinfo200Response.JoinQrcodeOption.IsSet && getSocialQqGroupinfo200Response.JoinQrcode == null)
+                throw new ArgumentNullException(nameof(getSocialQqGroupinfo200Response.JoinQrcode), "Property is required for class GetSocialQqGroupinfo200Response.");
 
             if (getSocialQqGroupinfo200Response.JoinUrlOption.IsSet && getSocialQqGroupinfo200Response.JoinUrl == null)
                 throw new ArgumentNullException(nameof(getSocialQqGroupinfo200Response.JoinUrl), "Property is required for class GetSocialQqGroupinfo200Response.");
@@ -653,6 +681,9 @@ namespace uapi-sdk-csharp.Model
 
             if (getSocialQqGroupinfo200Response.GroupNameOption.IsSet)
                 writer.WriteString("group_name", getSocialQqGroupinfo200Response.GroupName);
+
+            if (getSocialQqGroupinfo200Response.JoinQrcodeOption.IsSet)
+                writer.WriteString("join_qrcode", getSocialQqGroupinfo200Response.JoinQrcode);
 
             if (getSocialQqGroupinfo200Response.JoinUrlOption.IsSet)
                 writer.WriteString("join_url", getSocialQqGroupinfo200Response.JoinUrl);

@@ -43,10 +43,10 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf400Response" /> class.
         /// </summary>
-        /// <param name="markdown"></param>
-        public PostTextMarkdownToPdf400Response(Markdown markdown)
+        /// <param name="postTextMarkdownToHtml400ResponseOneOf1"></param>
+        public PostTextMarkdownToPdf400Response(PostTextMarkdownToHtml400ResponseOneOf1 postTextMarkdownToHtml400ResponseOneOf1)
         {
-            Markdown = markdown;
+            PostTextMarkdownToHtml400ResponseOneOf1 = postTextMarkdownToHtml400ResponseOneOf1;
             OnCreated();
         }
 
@@ -73,16 +73,6 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf400Response" /> class.
         /// </summary>
-        /// <param name="hTML"></param>
-        public PostTextMarkdownToPdf400Response(HTML hTML)
-        {
-            HTML = hTML;
-            OnCreated();
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf400Response" /> class.
-        /// </summary>
         /// <param name="postTextMarkdownToPdf400ResponseOneOf2"></param>
         public PostTextMarkdownToPdf400Response(PostTextMarkdownToPdf400ResponseOneOf2 postTextMarkdownToPdf400ResponseOneOf2)
         {
@@ -100,6 +90,16 @@ namespace uapi-sdk-csharp.Model
             OnCreated();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf400Response" /> class.
+        /// </summary>
+        /// <param name="postTextMarkdownToPdf400ResponseOneOf4"></param>
+        public PostTextMarkdownToPdf400Response(PostTextMarkdownToPdf400ResponseOneOf4 postTextMarkdownToPdf400ResponseOneOf4)
+        {
+            PostTextMarkdownToPdf400ResponseOneOf4 = postTextMarkdownToPdf400ResponseOneOf4;
+            OnCreated();
+        }
+
         partial void OnCreated();
 
         /// <summary>
@@ -108,9 +108,9 @@ namespace uapi-sdk-csharp.Model
         public PostTextMarkdownToHtml400ResponseOneOf? PostTextMarkdownToHtml400ResponseOneOf { get; set; }
 
         /// <summary>
-        /// Gets or Sets Markdown
+        /// Gets or Sets PostTextMarkdownToHtml400ResponseOneOf1
         /// </summary>
-        public Markdown? Markdown { get; set; }
+        public PostTextMarkdownToHtml400ResponseOneOf1? PostTextMarkdownToHtml400ResponseOneOf1 { get; set; }
 
         /// <summary>
         /// Gets or Sets PostTextMarkdownToPdf400ResponseOneOf
@@ -123,11 +123,6 @@ namespace uapi-sdk-csharp.Model
         public PostTextMarkdownToPdf400ResponseOneOf1? PostTextMarkdownToPdf400ResponseOneOf1 { get; set; }
 
         /// <summary>
-        /// Gets or Sets HTML
-        /// </summary>
-        public HTML? HTML { get; set; }
-
-        /// <summary>
         /// Gets or Sets PostTextMarkdownToPdf400ResponseOneOf2
         /// </summary>
         public PostTextMarkdownToPdf400ResponseOneOf2? PostTextMarkdownToPdf400ResponseOneOf2 { get; set; }
@@ -136,6 +131,11 @@ namespace uapi-sdk-csharp.Model
         /// Gets or Sets PostTextMarkdownToPdf400ResponseOneOf3
         /// </summary>
         public PostTextMarkdownToPdf400ResponseOneOf3? PostTextMarkdownToPdf400ResponseOneOf3 { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PostTextMarkdownToPdf400ResponseOneOf4
+        /// </summary>
+        public PostTextMarkdownToPdf400ResponseOneOf4? PostTextMarkdownToPdf400ResponseOneOf4 { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -183,12 +183,12 @@ namespace uapi-sdk-csharp.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             PostTextMarkdownToHtml400ResponseOneOf? postTextMarkdownToHtml400ResponseOneOf = default;
-            Markdown? markdown = default;
+            PostTextMarkdownToHtml400ResponseOneOf1? postTextMarkdownToHtml400ResponseOneOf1 = default;
             PostTextMarkdownToPdf400ResponseOneOf? postTextMarkdownToPdf400ResponseOneOf = default;
             PostTextMarkdownToPdf400ResponseOneOf1? postTextMarkdownToPdf400ResponseOneOf1 = default;
-            HTML? hTML = default;
             PostTextMarkdownToPdf400ResponseOneOf2? postTextMarkdownToPdf400ResponseOneOf2 = default;
             PostTextMarkdownToPdf400ResponseOneOf3? postTextMarkdownToPdf400ResponseOneOf3 = default;
+            PostTextMarkdownToPdf400ResponseOneOf4? postTextMarkdownToPdf400ResponseOneOf4 = default;
 
             Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
             while (utf8JsonReaderOneOf.Read())
@@ -204,8 +204,8 @@ namespace uapi-sdk-csharp.Model
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToHtml400ResponseOneOf?>(ref utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf, jsonSerializerOptions, out postTextMarkdownToHtml400ResponseOneOf);
 
-                    Utf8JsonReader utf8JsonReaderMarkdown = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Markdown?>(ref utf8JsonReaderMarkdown, jsonSerializerOptions, out markdown);
+                    Utf8JsonReader utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf1 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<PostTextMarkdownToHtml400ResponseOneOf1?>(ref utf8JsonReaderPostTextMarkdownToHtml400ResponseOneOf1, jsonSerializerOptions, out postTextMarkdownToHtml400ResponseOneOf1);
 
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToPdf400ResponseOneOf?>(ref utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf, jsonSerializerOptions, out postTextMarkdownToPdf400ResponseOneOf);
@@ -213,14 +213,14 @@ namespace uapi-sdk-csharp.Model
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf1 = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToPdf400ResponseOneOf1?>(ref utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf1, jsonSerializerOptions, out postTextMarkdownToPdf400ResponseOneOf1);
 
-                    Utf8JsonReader utf8JsonReaderHTML = utf8JsonReader;
-                    ClientUtils.TryDeserialize<HTML?>(ref utf8JsonReaderHTML, jsonSerializerOptions, out hTML);
-
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf2 = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToPdf400ResponseOneOf2?>(ref utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf2, jsonSerializerOptions, out postTextMarkdownToPdf400ResponseOneOf2);
 
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf3 = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToPdf400ResponseOneOf3?>(ref utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf3, jsonSerializerOptions, out postTextMarkdownToPdf400ResponseOneOf3);
+
+                    Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf4 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<PostTextMarkdownToPdf400ResponseOneOf4?>(ref utf8JsonReaderPostTextMarkdownToPdf400ResponseOneOf4, jsonSerializerOptions, out postTextMarkdownToPdf400ResponseOneOf4);
                 }
             }
 
@@ -248,8 +248,8 @@ namespace uapi-sdk-csharp.Model
             if (postTextMarkdownToHtml400ResponseOneOf != null)
                 return new PostTextMarkdownToPdf400Response(postTextMarkdownToHtml400ResponseOneOf);
 
-            if (markdown != null)
-                return new PostTextMarkdownToPdf400Response(markdown);
+            if (postTextMarkdownToHtml400ResponseOneOf1 != null)
+                return new PostTextMarkdownToPdf400Response(postTextMarkdownToHtml400ResponseOneOf1);
 
             if (postTextMarkdownToPdf400ResponseOneOf != null)
                 return new PostTextMarkdownToPdf400Response(postTextMarkdownToPdf400ResponseOneOf);
@@ -257,14 +257,14 @@ namespace uapi-sdk-csharp.Model
             if (postTextMarkdownToPdf400ResponseOneOf1 != null)
                 return new PostTextMarkdownToPdf400Response(postTextMarkdownToPdf400ResponseOneOf1);
 
-            if (hTML != null)
-                return new PostTextMarkdownToPdf400Response(hTML);
-
             if (postTextMarkdownToPdf400ResponseOneOf2 != null)
                 return new PostTextMarkdownToPdf400Response(postTextMarkdownToPdf400ResponseOneOf2);
 
             if (postTextMarkdownToPdf400ResponseOneOf3 != null)
                 return new PostTextMarkdownToPdf400Response(postTextMarkdownToPdf400ResponseOneOf3);
+
+            if (postTextMarkdownToPdf400ResponseOneOf4 != null)
+                return new PostTextMarkdownToPdf400Response(postTextMarkdownToPdf400ResponseOneOf4);
 
             throw new JsonException();
         }

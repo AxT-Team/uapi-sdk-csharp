@@ -358,6 +358,41 @@ public class Client {
         "false" => false,
         _ => null,
     };
+    public AiAndModelsApi AiAndModels => new AiAndModelsApi(this);
+    public class AiAndModelsApi {
+        private readonly Client _c; public AiAndModelsApi(Client c) { _c = c; }
+        public Task<object?> getAiModelsAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/ai/models";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("q")) query["q"] = args["q"];
+            if (args != null && args.ContainsKey("provider")) query["provider"] = args["provider"];
+            if (args != null && args.ContainsKey("type")) query["type"] = args["type"];
+            if (args != null && args.ContainsKey("modality")) query["modality"] = args["modality"];
+            if (args != null && args.ContainsKey("capability")) query["capability"] = args["capability"];
+            if (args != null && args.ContainsKey("sort")) query["sort"] = args["sort"];
+            if (args != null && args.ContainsKey("order")) query["order"] = args["order"];
+            if (args != null && args.ContainsKey("page")) query["page"] = args["page"];
+            if (args != null && args.ContainsKey("limit")) query["limit"] = args["limit"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+    }
+    public BillingApi Billing => new BillingApi(this);
+    public class BillingApi {
+        private readonly Client _c; public BillingApi(Client c) { _c = c; }
+        public Task<object?> getBillingBalanceAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/billing/balance";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+    }
     public ClipzyZaiXianJianTieBanApi ClipzyZaiXianJianTieBan => new ClipzyZaiXianJianTieBanApi(this);
     public class ClipzyZaiXianJianTieBanApi {
         private readonly Client _c; public ClipzyZaiXianJianTieBanApi(Client c) { _c = c; }
@@ -469,6 +504,64 @@ public class Client {
             var disableCache = ReadDisableCache(args);
             if (args != null && args.ContainsKey("word")) query["word"] = args["word"];
             if (args != null && args.ContainsKey("lang")) query["lang"] = args["lang"];
+            if (args != null && args.ContainsKey("engine")) query["engine"] = args["engine"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getDictionarySuggestAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/dictionary/suggest";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("q")) query["q"] = args["q"];
+            if (args != null && args.ContainsKey("limit")) query["limit"] = args["limit"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+    }
+    public FoodApi Food => new FoodApi(this);
+    public class FoodApi {
+        private readonly Client _c; public FoodApi(Client c) { _c = c; }
+        public Task<object?> getFoodIngredientAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/food/ingredient";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("keyword")) query["keyword"] = args["keyword"];
+            if (args != null && args.ContainsKey("page")) query["page"] = args["page"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getFoodIngredientDetailAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/food/ingredient/detail";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("name")) query["name"] = args["name"];
+            if (args != null && args.ContainsKey("code")) query["code"] = args["code"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getFoodRecipeAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/food/recipe";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("keyword")) query["keyword"] = args["keyword"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getFoodRecipeDetailAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/food/recipe/detail";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("id")) query["id"] = args["id"];
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
             var responseKind = "json";
             return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
@@ -482,6 +575,16 @@ public class Client {
             var query = new Dictionary<string, object?>();
             var body = new Dictionary<string, object?>();
             var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getGameMinecraftBedrockstatusAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/game/minecraft/bedrockstatus";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("server")) query["server"] = args["server"];
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
             var responseKind = "json";
             return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
@@ -591,6 +694,7 @@ public class Client {
             if (args != null && args.ContainsKey("date")) query["date"] = args["date"];
             if (args != null && args.ContainsKey("random")) query["random"] = args["random"];
             if (args != null && args.ContainsKey("resolution")) query["resolution"] = args["resolution"];
+            if (args != null && args.ContainsKey("market")) query["market"] = args["market"];
             if (args != null && args.ContainsKey("format")) query["format"] = args["format"];
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
             var responseKind = args != null && args.TryGetValue("format", out var formatValue) && string.Equals(formatValue?.ToString(), "json", StringComparison.OrdinalIgnoreCase) ? "json" : "arrayBuffer";
@@ -685,6 +789,26 @@ public class Client {
             if (args != null && args.ContainsKey("imageData")) body["imageData"] = args["imageData"];
             var responseKind = "json";
             return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> postImageMattingAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/image/matting";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            if (args != null && args.ContainsKey("background_color")) body["background_color"] = args["background_color"];
+            if (args != null && args.ContainsKey("feather_px")) body["feather_px"] = args["feather_px"];
+            if (args != null && args.ContainsKey("file")) body["file"] = args["file"];
+            if (args != null && args.ContainsKey("image_base64")) body["image_base64"] = args["image_base64"];
+            if (args != null && args.ContainsKey("image_name")) body["image_name"] = args["image_name"];
+            if (args != null && args.ContainsKey("jpeg_quality")) body["jpeg_quality"] = args["jpeg_quality"];
+            if (args != null && args.ContainsKey("model")) body["model"] = args["model"];
+            if (args != null && args.ContainsKey("out_format")) body["out_format"] = args["out_format"];
+            if (args != null && args.ContainsKey("output")) body["output"] = args["output"];
+            if (args != null && args.ContainsKey("threshold")) body["threshold"] = args["threshold"];
+            if (args != null && args.ContainsKey("url")) body["url"] = args["url"];
+            var responseKind = "json";
+            return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, true, new string[] {"file" }, responseKind);
         }
         public Task<object?> postImageMotouAsync(Dictionary<string,object?>? args = null) {
             var path = "/api/v1/image/motou";
@@ -800,6 +924,7 @@ public class Client {
             if (args != null && args.ContainsKey("year")) query["year"] = args["year"];
             if (args != null && args.ContainsKey("timezone")) query["timezone"] = args["timezone"];
             if (args != null && args.ContainsKey("holiday_type")) query["holiday_type"] = args["holiday_type"];
+            if (args != null && args.ContainsKey("region")) query["region"] = args["region"];
             if (args != null && args.ContainsKey("include_nearby")) query["include_nearby"] = args["include_nearby"];
             if (args != null && args.ContainsKey("nearby_limit")) query["nearby_limit"] = args["nearby_limit"];
             if (args != null && args.ContainsKey("exclude_past")) query["exclude_past"] = args["exclude_past"];
@@ -918,6 +1043,7 @@ public class Client {
             if (args != null && args.ContainsKey("tracking_number")) query["tracking_number"] = args["tracking_number"];
             if (args != null && args.ContainsKey("carrier_code")) query["carrier_code"] = args["carrier_code"];
             if (args != null && args.ContainsKey("phone")) query["phone"] = args["phone"];
+            if (args != null && args.ContainsKey("refresh")) query["refresh"] = args["refresh"];
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
             var responseKind = "json";
             return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
@@ -1097,6 +1223,40 @@ public class Client {
             var responseKind = "json";
             return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
         }
+        public Task<object?> getSayingDailyAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/saying/daily";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("source")) query["source"] = args["source"];
+            if (args != null && args.ContainsKey("category")) query["category"] = args["category"];
+            if (args != null && args.ContainsKey("tag")) query["tag"] = args["tag"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getSayingListAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/saying/list";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("source")) query["source"] = args["source"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getSayingMomentAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/saying/moment";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("source")) query["source"] = args["source"];
+            if (args != null && args.ContainsKey("category")) query["category"] = args["category"];
+            if (args != null && args.ContainsKey("tag")) query["tag"] = args["tag"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
         public Task<object?> getSayingRandomAsync(Dictionary<string,object?>? args = null) {
             var path = "/api/v1/saying/random";
             var query = new Dictionary<string, object?>();
@@ -1110,6 +1270,33 @@ public class Client {
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
             var responseKind = "json";
             return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getSayingRecommendAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/saying/recommend";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("scene")) query["scene"] = args["scene"];
+            if (args != null && args.ContainsKey("source")) query["source"] = args["source"];
+            if (args != null && args.ContainsKey("category")) query["category"] = args["category"];
+            if (args != null && args.ContainsKey("tag")) query["tag"] = args["tag"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> postSayingMatchAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/saying/match";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            if (args != null && args.ContainsKey("category")) body["category"] = args["category"];
+            if (args != null && args.ContainsKey("limit")) body["limit"] = args["limit"];
+            if (args != null && args.ContainsKey("source")) body["source"] = args["source"];
+            if (args != null && args.ContainsKey("tag")) body["tag"] = args["tag"];
+            if (args != null && args.ContainsKey("text")) body["text"] = args["text"];
+            var responseKind = "json";
+            return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
         }
     }
     public RandomApi Random => new RandomApi(this);
@@ -1270,6 +1457,25 @@ public class Client {
     public StatusApi Status => new StatusApi(this);
     public class StatusApi {
         private readonly Client _c; public StatusApi(Client c) { _c = c; }
+        public Task<object?> getStatusInfoAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/status/info";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+        public Task<object?> getStatusOverviewAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/status/overview";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("days")) query["days"] = args["days"];
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            var responseKind = "json";
+            return _c.RequestAsync("GET", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
         public Task<object?> getStatusRatelimitAsync(Dictionary<string,object?>? args = null) {
             var path = "/api/v1/status/ratelimit";
             var query = new Dictionary<string, object?>();
@@ -1540,6 +1746,25 @@ public class Client {
             return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
         }
     }
+    public DaiMaZhiXingApi DaiMaZhiXing => new DaiMaZhiXingApi(this);
+    public class DaiMaZhiXingApi {
+        private readonly Client _c; public DaiMaZhiXingApi(Client c) { _c = c; }
+        public Task<object?> postExecutionRunAsync(Dictionary<string,object?>? args = null) {
+            var path = "/api/v1/execution/run";
+            var query = new Dictionary<string, object?>();
+            var body = new Dictionary<string, object?>();
+            var disableCache = ReadDisableCache(args);
+            if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            if (args != null && args.ContainsKey("code")) body["code"] = args["code"];
+            if (args != null && args.ContainsKey("language")) body["language"] = args["language"];
+            if (args != null && args.ContainsKey("network")) body["network"] = args["network"];
+            if (args != null && args.ContainsKey("packs")) body["packs"] = args["packs"];
+            if (args != null && args.ContainsKey("stdin")) body["stdin"] = args["stdin"];
+            if (args != null && args.ContainsKey("timeout_ms")) body["timeout_ms"] = args["timeout_ms"];
+            var responseKind = "json";
+            return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);
+        }
+    }
     public MinGanCiShiBieApi MinGanCiShiBie => new MinGanCiShiBieApi(this);
     public class MinGanCiShiBieApi {
         private readonly Client _c; public MinGanCiShiBieApi(Client c) { _c = c; }
@@ -1559,6 +1784,7 @@ public class Client {
             var body = new Dictionary<string, object?>();
             var disableCache = ReadDisableCache(args);
             if (args != null && args.ContainsKey("_t")) query["_t"] = args["_t"];
+            if (args != null && args.ContainsKey("keyword")) body["keyword"] = args["keyword"];
             if (args != null && args.ContainsKey("keywords")) body["keywords"] = args["keywords"];
             var responseKind = "json";
             return _c.RequestAsync("POST", path, query.Count > 0 ? query : null, body.Count > 0 ? body : null, disableCache, false, new string[] { }, responseKind);

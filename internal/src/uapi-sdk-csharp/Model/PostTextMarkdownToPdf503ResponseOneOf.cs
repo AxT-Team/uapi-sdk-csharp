@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToPdf503ResponseOneOf
+    /// 服务未就绪
     /// </summary>
     public partial class PostTextMarkdownToPdf503ResponseOneOf : IValidatableObject
     {

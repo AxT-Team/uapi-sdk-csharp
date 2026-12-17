@@ -70,36 +70,38 @@ namespace uapi-sdk-csharp.Api
         /// 获取必应每日壁纸
         /// </summary>
         /// <remarks>
-        /// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。
+        /// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)</param>
         /// <param name="random">是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
+        /// <param name="market">壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to zh-CN)</param>
         /// <param name="format">响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to image)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetImageBingDailyApiResponse"/>&gt;</returns>
-        Task<IGetImageBingDailyApiResponse> GetImageBingDailyAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetImageBingDailyApiResponse> GetImageBingDailyAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> market = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 获取必应每日壁纸
         /// </summary>
         /// <remarks>
-        /// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。
+        /// 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </remarks>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)</param>
         /// <param name="random">是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
+        /// <param name="market">壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to zh-CN)</param>
         /// <param name="format">响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to image)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetImageBingDailyApiResponse"/>?&gt;</returns>
-        Task<IGetImageBingDailyApiResponse?> GetImageBingDailyOrDefaultAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IGetImageBingDailyApiResponse?> GetImageBingDailyOrDefaultAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> market = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 查询必应壁纸历史
         /// </summary>
         /// <remarks>
-        /// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。
+        /// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。 (optional)</param>
@@ -114,7 +116,7 @@ namespace uapi-sdk-csharp.Api
         /// 查询必应壁纸历史
         /// </summary>
         /// <remarks>
-        /// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。
+        /// 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </remarks>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。 (optional)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
@@ -295,6 +297,49 @@ namespace uapi-sdk-csharp.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IPostImageFrombase64ApiResponse"/>?&gt;</returns>
         Task<IPostImageFrombase64ApiResponse?> PostImageFrombase64OrDefaultAsync(PostImageFrombase64Request postImageFrombase64Request, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 图片抠图（背景移除）
+        /// </summary>
+        /// <remarks>
+        /// 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (&#x60;model&#x60;)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (&#x60;output&#x60;)**：默认返回一张清爽的透明背景主体图（&#x60;cutout&#x60;）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（&#x60;mask&#x60;），或是直接将主体合成到指定的纯色背景上（&#x60;background&#x60;）。 - **细节精修**：提供 &#x60;threshold&#x60; (二值化去半透明) 与 &#x60;feather_px&#x60; (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，&#x60;file&#x60;、&#x60;url&#x60; 和 &#x60;image_base64&#x60; 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 &#x60;jpeg&#x60;，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 &#x60;output&#x3D;background&#x60;，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="backgroundColor">合成的底色。仅在 output&#x3D;background 时生效。 (optional)</param>
+        /// <param name="featherPx">对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)</param>
+        /// <param name="file">待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="imageBase64">图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)</param>
+        /// <param name="imageName">自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)</param>
+        /// <param name="jpegQuality">JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)</param>
+        /// <param name="model">选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to general)</param>
+        /// <param name="outFormat">期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to png)</param>
+        /// <param name="output">输出内容的形态。不传时默认输出 cutout。 (optional, default to cutout)</param>
+        /// <param name="threshold">alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)</param>
+        /// <param name="url">公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostImageMattingApiResponse"/>&gt;</returns>
+        Task<IPostImageMattingApiResponse> PostImageMattingAsync(Option<string> backgroundColor = default, Option<int> featherPx = default, Option<System.IO.Stream> file = default, Option<string> imageBase64 = default, Option<string> imageName = default, Option<int> jpegQuality = default, Option<string> model = default, Option<string> outFormat = default, Option<string> output = default, Option<decimal> threshold = default, Option<string> url = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 图片抠图（背景移除）
+        /// </summary>
+        /// <remarks>
+        /// 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (&#x60;model&#x60;)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (&#x60;output&#x60;)**：默认返回一张清爽的透明背景主体图（&#x60;cutout&#x60;）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（&#x60;mask&#x60;），或是直接将主体合成到指定的纯色背景上（&#x60;background&#x60;）。 - **细节精修**：提供 &#x60;threshold&#x60; (二值化去半透明) 与 &#x60;feather_px&#x60; (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，&#x60;file&#x60;、&#x60;url&#x60; 和 &#x60;image_base64&#x60; 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 &#x60;jpeg&#x60;，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 &#x60;output&#x3D;background&#x60;，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+        /// </remarks>
+        /// <param name="backgroundColor">合成的底色。仅在 output&#x3D;background 时生效。 (optional)</param>
+        /// <param name="featherPx">对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)</param>
+        /// <param name="file">待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="imageBase64">图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)</param>
+        /// <param name="imageName">自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)</param>
+        /// <param name="jpegQuality">JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)</param>
+        /// <param name="model">选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to general)</param>
+        /// <param name="outFormat">期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to png)</param>
+        /// <param name="output">输出内容的形态。不传时默认输出 cutout。 (optional, default to cutout)</param>
+        /// <param name="threshold">alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)</param>
+        /// <param name="url">公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostImageMattingApiResponse"/>?&gt;</returns>
+        Task<IPostImageMattingApiResponse?> PostImageMattingOrDefaultAsync(Option<string> backgroundColor = default, Option<int> featherPx = default, Option<System.IO.Stream> file = default, Option<string> imageBase64 = default, Option<string> imageName = default, Option<int> jpegQuality = default, Option<string> model = default, Option<string> outFormat = default, Option<string> output = default, Option<decimal> threshold = default, Option<string> url = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 生成摸摸头GIF
@@ -697,6 +742,48 @@ namespace uapi-sdk-csharp.Api
     }
 
     /// <summary>
+    /// The <see cref="IPostImageMattingApiResponse"/>
+    /// </summary>
+    public interface IPostImageMattingApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<uapi-sdk-csharp.Model.PostImageMatting200Response?>, IBadRequest<uapi-sdk-csharp.Model.PostImageMatting400Response?>, IContentTooLarge<uapi-sdk-csharp.Model.PostImageMatting413Response?>, IUnsupportedMediaType<uapi-sdk-csharp.Model.PostImageMatting415Response?>, IBadGateway<uapi-sdk-csharp.Model.PostImageMatting502Response?>, IServiceUnavailable<uapi-sdk-csharp.Model.PostImageMatting503Response?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 413 ContentTooLarge
+        /// </summary>
+        /// <returns></returns>
+        bool IsContentTooLarge { get; }
+
+        /// <summary>
+        /// Returns true if the response is 415 UnsupportedMediaType
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnsupportedMediaType { get; }
+
+        /// <summary>
+        /// Returns true if the response is 502 BadGateway
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadGateway { get; }
+
+        /// <summary>
+        /// Returns true if the response is 503 ServiceUnavailable
+        /// </summary>
+        /// <returns></returns>
+        bool IsServiceUnavailable { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IPostImageMotouApiResponse"/>
     /// </summary>
     public interface IPostImageMotouApiResponse : uapi-sdk-csharp.Client.IApiResponse, IOk<System.IO.Stream?>, IBadRequest<uapi-sdk-csharp.Model.PostImageMotou400Response?>, IInternalServerError<uapi-sdk-csharp.Model.PostImageMotou500Response?>
@@ -1028,6 +1115,26 @@ namespace uapi-sdk-csharp.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnPostImageMatting;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorPostImageMatting;
+
+        internal void ExecuteOnPostImageMatting(ImageApi.PostImageMattingApiResponse apiResponse)
+        {
+            OnPostImageMatting?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorPostImageMatting(Exception exception)
+        {
+            OnErrorPostImageMatting?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnPostImageMotou;
 
         /// <summary>
@@ -1334,7 +1441,7 @@ namespace uapi-sdk-csharp.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] acceptLocalVars = new string[] {
-                        "image/png",
+                        "image/*",
                         "application/json"
                     };
 
@@ -1554,22 +1661,26 @@ namespace uapi-sdk-csharp.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatGetImageBingDaily(ref Option<string> date, ref Option<bool> random, ref Option<string> resolution, ref Option<string> format);
+        partial void FormatGetImageBingDaily(ref Option<string> date, ref Option<bool> random, ref Option<string> resolution, ref Option<string> market, ref Option<string> format);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="date"></param>
         /// <param name="resolution"></param>
+        /// <param name="market"></param>
         /// <param name="format"></param>
         /// <returns></returns>
-        private void ValidateGetImageBingDaily(Option<string> date, Option<string> resolution, Option<string> format)
+        private void ValidateGetImageBingDaily(Option<string> date, Option<string> resolution, Option<string> market, Option<string> format)
         {
             if (date.IsSet && date.Value == null)
                 throw new ArgumentNullException(nameof(date));
 
             if (resolution.IsSet && resolution.Value == null)
                 throw new ArgumentNullException(nameof(resolution));
+
+            if (market.IsSet && market.Value == null)
+                throw new ArgumentNullException(nameof(market));
 
             if (format.IsSet && format.Value == null)
                 throw new ArgumentNullException(nameof(format));
@@ -1582,11 +1693,12 @@ namespace uapi-sdk-csharp.Api
         /// <param name="date"></param>
         /// <param name="random"></param>
         /// <param name="resolution"></param>
+        /// <param name="market"></param>
         /// <param name="format"></param>
-        private void AfterGetImageBingDailyDefaultImplementation(IGetImageBingDailyApiResponse apiResponseLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> format)
+        private void AfterGetImageBingDailyDefaultImplementation(IGetImageBingDailyApiResponse apiResponseLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> market, Option<string> format)
         {
             bool suppressDefaultLog = false;
-            AfterGetImageBingDaily(ref suppressDefaultLog, apiResponseLocalVar, date, random, resolution, format);
+            AfterGetImageBingDaily(ref suppressDefaultLog, apiResponseLocalVar, date, random, resolution, market, format);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -1599,8 +1711,9 @@ namespace uapi-sdk-csharp.Api
         /// <param name="date"></param>
         /// <param name="random"></param>
         /// <param name="resolution"></param>
+        /// <param name="market"></param>
         /// <param name="format"></param>
-        partial void AfterGetImageBingDaily(ref bool suppressDefaultLog, IGetImageBingDailyApiResponse apiResponseLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> format);
+        partial void AfterGetImageBingDaily(ref bool suppressDefaultLog, IGetImageBingDailyApiResponse apiResponseLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> market, Option<string> format);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -1611,11 +1724,12 @@ namespace uapi-sdk-csharp.Api
         /// <param name="date"></param>
         /// <param name="random"></param>
         /// <param name="resolution"></param>
+        /// <param name="market"></param>
         /// <param name="format"></param>
-        private void OnErrorGetImageBingDailyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> format)
+        private void OnErrorGetImageBingDailyDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> market, Option<string> format)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorGetImageBingDaily(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, date, random, resolution, format);
+            OnErrorGetImageBingDaily(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, date, random, resolution, market, format);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1630,23 +1744,25 @@ namespace uapi-sdk-csharp.Api
         /// <param name="date"></param>
         /// <param name="random"></param>
         /// <param name="resolution"></param>
+        /// <param name="market"></param>
         /// <param name="format"></param>
-        partial void OnErrorGetImageBingDaily(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> format);
+        partial void OnErrorGetImageBingDaily(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> date, Option<bool> random, Option<string> resolution, Option<string> market, Option<string> format);
 
         /// <summary>
-        /// 获取必应每日壁纸 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。
+        /// 获取必应每日壁纸 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </summary>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)</param>
         /// <param name="random">是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
+        /// <param name="market">壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to zh-CN)</param>
         /// <param name="format">响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to image)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetImageBingDailyApiResponse"/>&gt;</returns>
-        public async Task<IGetImageBingDailyApiResponse?> GetImageBingDailyOrDefaultAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetImageBingDailyApiResponse?> GetImageBingDailyOrDefaultAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> market = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await GetImageBingDailyAsync(date, random, resolution, format, cancellationToken).ConfigureAwait(false);
+                return await GetImageBingDailyAsync(date, random, resolution, market, format, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1655,24 +1771,25 @@ namespace uapi-sdk-csharp.Api
         }
 
         /// <summary>
-        /// 获取必应每日壁纸 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。
+        /// 获取必应每日壁纸 这个接口可以获取最新或指定日期的必应壁纸。默认直接返回图片，也可以传 &#x60;format&#x3D;json&#x60; 获取元数据，或者传 &#x60;format&#x3D;redirect&#x60; 直接跳转到最终图片地址。  ## 功能概述 - 不传参数时，默认返回当天壁纸图片二进制 - 可以传 &#x60;date&#x60; 查询指定日期的壁纸 - 可以传 &#x60;resolution&#x60; 选择 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;format&#x60; 控制返回图片、JSON 或 302 跳转 - 当传 &#x60;format&#x3D;json&#x60; 时，返回的是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;format&#x60; 默认是 &#x60;image&#x60;。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。不传时返回当天壁纸。 (optional)</param>
         /// <param name="random">是否每次请求随机返回一张历史壁纸。传 &#x60;true&#x60; 时生效；不能和 &#x60;date&#x60; 同时使用。不传或传 &#x60;false&#x60; 时保持默认当天/指定日期逻辑。 (optional, default to false)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
+        /// <param name="market">壁纸地区。不传时默认 &#x60;zh-CN&#x60;。传其他地区时返回该地区当天或指定日期的壁纸，只能查询最近 8 天，不能和 &#x60;random&#x60; 同时使用；副标题、说明文案和问答信息可能为空。 (optional, default to zh-CN)</param>
         /// <param name="format">响应格式。可以传 &#x60;image&#x60;、&#x60;json&#x60; 或 &#x60;redirect&#x60;。不传时默认是 &#x60;image&#x60;。 (optional, default to image)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetImageBingDailyApiResponse"/>&gt;</returns>
-        public async Task<IGetImageBingDailyApiResponse> GetImageBingDailyAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IGetImageBingDailyApiResponse> GetImageBingDailyAsync(Option<string> date = default, Option<bool> random = default, Option<string> resolution = default, Option<string> market = default, Option<string> format = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateGetImageBingDaily(date, resolution, format);
+                ValidateGetImageBingDaily(date, resolution, market, format);
 
-                FormatGetImageBingDaily(ref date, ref random, ref resolution, ref format);
+                FormatGetImageBingDaily(ref date, ref random, ref resolution, ref market, ref format);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1694,6 +1811,9 @@ namespace uapi-sdk-csharp.Api
                     if (resolution.IsSet)
                         parseQueryStringLocalVar["resolution"] = ClientUtils.ParameterToString(resolution.Value);
 
+                    if (market.IsSet)
+                        parseQueryStringLocalVar["market"] = ClientUtils.ParameterToString(market.Value);
+
                     if (format.IsSet)
                         parseQueryStringLocalVar["format"] = ClientUtils.ParameterToString(format.Value);
 
@@ -1702,7 +1822,7 @@ namespace uapi-sdk-csharp.Api
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
 
                     string[] acceptLocalVars = new string[] {
-                        "image/jpeg",
+                        "image/webp",
                         "application/json"
                     };
 
@@ -1737,7 +1857,7 @@ namespace uapi-sdk-csharp.Api
                             }
                         }
 
-                        AfterGetImageBingDailyDefaultImplementation(apiResponseLocalVar, date, random, resolution, format);
+                        AfterGetImageBingDailyDefaultImplementation(apiResponseLocalVar, date, random, resolution, market, format);
 
                         Events.ExecuteOnGetImageBingDaily(apiResponseLocalVar);
 
@@ -1747,7 +1867,7 @@ namespace uapi-sdk-csharp.Api
             }
             catch(Exception e)
             {
-                OnErrorGetImageBingDailyDefaultImplementation(e, "/image/bing-daily", uriBuilderLocalVar.Path, date, random, resolution, format);
+                OnErrorGetImageBingDailyDefaultImplementation(e, "/image/bing-daily", uriBuilderLocalVar.Path, date, random, resolution, market, format);
                 Events.ExecuteOnErrorGetImageBingDaily(e);
                 throw;
             }
@@ -2042,7 +2162,7 @@ namespace uapi-sdk-csharp.Api
         partial void OnErrorGetImageBingDailyHistory(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> date, Option<string> resolution, Option<int> page, Option<int> pageSize);
 
         /// <summary>
-        /// 查询必应壁纸历史 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。
+        /// 查询必应壁纸历史 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </summary>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。 (optional)</param>
         /// <param name="resolution">返回图片的目标分辨率。可以传 &#x60;4k&#x60; 或 &#x60;1080&#x60;，不传时默认是 &#x60;4k&#x60;。 (optional, default to 4k)</param>
@@ -2063,7 +2183,7 @@ namespace uapi-sdk-csharp.Api
         }
 
         /// <summary>
-        /// 查询必应壁纸历史 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。
+        /// 查询必应壁纸历史 这个接口用于查询必应壁纸历史列表，也可以按日期精确查询某一天。默认按时间倒序返回 JSON。  ## 功能概述 - 可以传 &#x60;date&#x60; 精确查询某一天，命中后只返回 1 条数据 - 不传 &#x60;date&#x60; 时，按时间倒序分页返回历史列表 - 可以传 &#x60;resolution&#x60; 让 &#x60;image_url&#x60; 直接对应 &#x60;4k&#x60; 或 &#x60;1080&#x60; - 可以传 &#x60;page&#x60; 和 &#x60;page_size&#x60; 控制分页 - 每条记录都是扁平 JSON 对象，里面会包含标题、副标题、说明文案、版权信息、问答信息和图片地址等字段  ## 参数说明 &#x60;resolution&#x60; 默认是 &#x60;4k&#x60;。 &#x60;page&#x60; 默认是 &#x60;1&#x60;，&#x60;page_size&#x60; 默认是 &#x60;30&#x60;，最大是 &#x60;100&#x60;。 当传了 &#x60;date&#x60; 以后，&#x60;page&#x60; 和 &#x60;page_size&#x60; 不生效。  &gt; 💡 小贴士：壁纸每日随必应更新，接口设有约 30 分钟缓存，当日新壁纸可能略有延迟，稍后重试即可。
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="date">壁纸日期，格式是 &#x60;YYYY-MM-DD&#x60;。传了以后会按日期精确查询，并且忽略 &#x60;page&#x60; 和 &#x60;page_size&#x60;。 (optional)</param>
@@ -3565,7 +3685,7 @@ namespace uapi-sdk-csharp.Api
                         httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
-                        "image/png",
+                        "image/*",
                         "application/json"
                     };
 
@@ -4701,6 +4821,573 @@ namespace uapi-sdk-csharp.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatPostImageMatting(ref Option<string> backgroundColor, ref Option<int> featherPx, ref Option<System.IO.Stream> file, ref Option<string> imageBase64, ref Option<string> imageName, ref Option<int> jpegQuality, ref Option<string> model, ref Option<string> outFormat, ref Option<string> output, ref Option<decimal> threshold, ref Option<string> url);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="backgroundColor"></param>
+        /// <param name="file"></param>
+        /// <param name="imageBase64"></param>
+        /// <param name="imageName"></param>
+        /// <param name="model"></param>
+        /// <param name="outFormat"></param>
+        /// <param name="output"></param>
+        /// <param name="url"></param>
+        /// <returns></returns>
+        private void ValidatePostImageMatting(Option<string> backgroundColor, Option<System.IO.Stream> file, Option<string> imageBase64, Option<string> imageName, Option<string> model, Option<string> outFormat, Option<string> output, Option<string> url)
+        {
+            if (backgroundColor.IsSet && backgroundColor.Value == null)
+                throw new ArgumentNullException(nameof(backgroundColor));
+
+            if (file.IsSet && file.Value == null)
+                throw new ArgumentNullException(nameof(file));
+
+            if (imageBase64.IsSet && imageBase64.Value == null)
+                throw new ArgumentNullException(nameof(imageBase64));
+
+            if (imageName.IsSet && imageName.Value == null)
+                throw new ArgumentNullException(nameof(imageName));
+
+            if (model.IsSet && model.Value == null)
+                throw new ArgumentNullException(nameof(model));
+
+            if (outFormat.IsSet && outFormat.Value == null)
+                throw new ArgumentNullException(nameof(outFormat));
+
+            if (output.IsSet && output.Value == null)
+                throw new ArgumentNullException(nameof(output));
+
+            if (url.IsSet && url.Value == null)
+                throw new ArgumentNullException(nameof(url));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="featherPx"></param>
+        /// <param name="file"></param>
+        /// <param name="imageBase64"></param>
+        /// <param name="imageName"></param>
+        /// <param name="jpegQuality"></param>
+        /// <param name="model"></param>
+        /// <param name="outFormat"></param>
+        /// <param name="output"></param>
+        /// <param name="threshold"></param>
+        /// <param name="url"></param>
+        private void AfterPostImageMattingDefaultImplementation(IPostImageMattingApiResponse apiResponseLocalVar, Option<string> backgroundColor, Option<int> featherPx, Option<System.IO.Stream> file, Option<string> imageBase64, Option<string> imageName, Option<int> jpegQuality, Option<string> model, Option<string> outFormat, Option<string> output, Option<decimal> threshold, Option<string> url)
+        {
+            bool suppressDefaultLog = false;
+            AfterPostImageMatting(ref suppressDefaultLog, apiResponseLocalVar, backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {3}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="featherPx"></param>
+        /// <param name="file"></param>
+        /// <param name="imageBase64"></param>
+        /// <param name="imageName"></param>
+        /// <param name="jpegQuality"></param>
+        /// <param name="model"></param>
+        /// <param name="outFormat"></param>
+        /// <param name="output"></param>
+        /// <param name="threshold"></param>
+        /// <param name="url"></param>
+        partial void AfterPostImageMatting(ref bool suppressDefaultLog, IPostImageMattingApiResponse apiResponseLocalVar, Option<string> backgroundColor, Option<int> featherPx, Option<System.IO.Stream> file, Option<string> imageBase64, Option<string> imageName, Option<int> jpegQuality, Option<string> model, Option<string> outFormat, Option<string> output, Option<decimal> threshold, Option<string> url);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="featherPx"></param>
+        /// <param name="file"></param>
+        /// <param name="imageBase64"></param>
+        /// <param name="imageName"></param>
+        /// <param name="jpegQuality"></param>
+        /// <param name="model"></param>
+        /// <param name="outFormat"></param>
+        /// <param name="output"></param>
+        /// <param name="threshold"></param>
+        /// <param name="url"></param>
+        private void OnErrorPostImageMattingDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> backgroundColor, Option<int> featherPx, Option<System.IO.Stream> file, Option<string> imageBase64, Option<string> imageName, Option<int> jpegQuality, Option<string> model, Option<string> outFormat, Option<string> output, Option<decimal> threshold, Option<string> url)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorPostImageMatting(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="backgroundColor"></param>
+        /// <param name="featherPx"></param>
+        /// <param name="file"></param>
+        /// <param name="imageBase64"></param>
+        /// <param name="imageName"></param>
+        /// <param name="jpegQuality"></param>
+        /// <param name="model"></param>
+        /// <param name="outFormat"></param>
+        /// <param name="output"></param>
+        /// <param name="threshold"></param>
+        /// <param name="url"></param>
+        partial void OnErrorPostImageMatting(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> backgroundColor, Option<int> featherPx, Option<System.IO.Stream> file, Option<string> imageBase64, Option<string> imageName, Option<int> jpegQuality, Option<string> model, Option<string> outFormat, Option<string> output, Option<decimal> threshold, Option<string> url);
+
+        /// <summary>
+        /// 图片抠图（背景移除） 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (&#x60;model&#x60;)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (&#x60;output&#x60;)**：默认返回一张清爽的透明背景主体图（&#x60;cutout&#x60;）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（&#x60;mask&#x60;），或是直接将主体合成到指定的纯色背景上（&#x60;background&#x60;）。 - **细节精修**：提供 &#x60;threshold&#x60; (二值化去半透明) 与 &#x60;feather_px&#x60; (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，&#x60;file&#x60;、&#x60;url&#x60; 和 &#x60;image_base64&#x60; 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 &#x60;jpeg&#x60;，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 &#x60;output&#x3D;background&#x60;，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+        /// </summary>
+        /// <param name="backgroundColor">合成的底色。仅在 output&#x3D;background 时生效。 (optional)</param>
+        /// <param name="featherPx">对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)</param>
+        /// <param name="file">待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="imageBase64">图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)</param>
+        /// <param name="imageName">自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)</param>
+        /// <param name="jpegQuality">JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)</param>
+        /// <param name="model">选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to general)</param>
+        /// <param name="outFormat">期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to png)</param>
+        /// <param name="output">输出内容的形态。不传时默认输出 cutout。 (optional, default to cutout)</param>
+        /// <param name="threshold">alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)</param>
+        /// <param name="url">公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostImageMattingApiResponse"/>&gt;</returns>
+        public async Task<IPostImageMattingApiResponse?> PostImageMattingOrDefaultAsync(Option<string> backgroundColor = default, Option<int> featherPx = default, Option<System.IO.Stream> file = default, Option<string> imageBase64 = default, Option<string> imageName = default, Option<int> jpegQuality = default, Option<string> model = default, Option<string> outFormat = default, Option<string> output = default, Option<decimal> threshold = default, Option<string> url = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await PostImageMattingAsync(backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 图片抠图（背景移除） 还在用套索工具一点点抠图？或者想给应用加个一键制作证件照的功能？这个接口能帮你全自动识别图片主体，瞬间剥离复杂背景。  ## 功能概述 只需提供一张图片，接口会在云端跑强大的分割模型，并直接返回处理好的结果。接口支持高度的定制化，你可以： - **选择分割模型 (&#x60;model&#x60;)**：根据图片类型，在“通用”、“轻量快速”、“人像特化”及“高锐利度边缘”等模型之间自由切换。 - **自定义输出内容 (&#x60;output&#x60;)**：默认返回一张清爽的透明背景主体图（&#x60;cutout&#x60;）。如果需要做进一步的设计处理，你也可以选择获取灰度的 alpha 蒙版（&#x60;mask&#x60;），或是直接将主体合成到指定的纯色背景上（&#x60;background&#x60;）。 - **细节精修**：提供 &#x60;threshold&#x60; (二值化去半透明) 与 &#x60;feather_px&#x60; (高斯羽化) 两种精修参数，让抠出来的边缘更自然贴合。  ## 使用须知 **互斥的图片输入**：为了防止冲突，&#x60;file&#x60;、&#x60;url&#x60; 和 &#x60;image_base64&#x60; 三种输入方式只能选择其中一种进行提交。  **输出格式限制**：如果你指定了输出图片格式为 &#x60;jpeg&#x60;，由于 JPEG 不支持透明通道，因此你必须同时将输出模式设置为 &#x60;output&#x3D;background&#x60;，否则请求会报错。  **大小限制**：单张上传的图片大小上限为 16MB。
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="backgroundColor">合成的底色。仅在 output&#x3D;background 时生效。 (optional)</param>
+        /// <param name="featherPx">对 alpha 蒙版进行高斯羽化的像素半径，范围 [0, 64]。边缘显得生硬时可以用来柔化边缘。 (optional)</param>
+        /// <param name="file">待抠图的本地图片文件。支持 PNG、JPEG、WebP 等常见格式。请勿与 url 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="imageBase64">图片的 Base64 字符串。可以携带完整的 Data URI 前缀。请勿与 file 或 url 同时提交。 (optional)</param>
+        /// <param name="imageName">自定义图片文件名。传链接或纯 Base64 时建议一起传，便于保留扩展名特征；此名称也会体现在响应结构中。 (optional)</param>
+        /// <param name="jpegQuality">JPEG 压缩质量，范围 1 到 100。仅在 out_format&#x3D;jpeg 时才生效。 (optional)</param>
+        /// <param name="model">选择图像分割模型。不同模型适用不同场景，不传时默认使用通用场景模型。 (optional, default to general)</param>
+        /// <param name="outFormat">期望返回的图片文件格式。不传默认 png。注意 jpeg 格式不支持透明。 (optional, default to png)</param>
+        /// <param name="output">输出内容的形态。不传时默认输出 cutout。 (optional, default to cutout)</param>
+        /// <param name="threshold">alpha 二值化阈值，范围 [0, 1)。设置大于 0 时会滤除半透明像素，边缘更锐利。不传则保持原生渐变。 (optional)</param>
+        /// <param name="url">公网可直接访问的图片地址。请勿与 file 或 image_base64 同时提交。 (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IPostImageMattingApiResponse"/>&gt;</returns>
+        public async Task<IPostImageMattingApiResponse> PostImageMattingAsync(Option<string> backgroundColor = default, Option<int> featherPx = default, Option<System.IO.Stream> file = default, Option<string> imageBase64 = default, Option<string> imageName = default, Option<int> jpegQuality = default, Option<string> model = default, Option<string> outFormat = default, Option<string> output = default, Option<decimal> threshold = default, Option<string> url = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidatePostImageMatting(backgroundColor, file, imageBase64, imageName, model, outFormat, output, url);
+
+                FormatPostImageMatting(ref backgroundColor, ref featherPx, ref file, ref imageBase64, ref imageName, ref jpegQuality, ref model, ref outFormat, ref output, ref threshold, ref url);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/image/matting"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/image/matting");
+
+                    MultipartContent multipartContentLocalVar = new MultipartContent();
+
+                    httpRequestMessageLocalVar.Content = multipartContentLocalVar;
+
+                    List<KeyValuePair<string?, string?>> formParameterLocalVars = new List<KeyValuePair<string?, string?>>();
+
+                    multipartContentLocalVar.Add(new FormUrlEncodedContent(formParameterLocalVars));                    if (backgroundColor.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("background_color", ClientUtils.ParameterToString(backgroundColor.Value)));
+
+                    if (featherPx.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("feather_px", ClientUtils.ParameterToString(featherPx.Value)));
+
+                    if (file.IsSet)
+                        multipartContentLocalVar.Add(new StreamContent(file.Value));
+
+                    if (imageBase64.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("image_base64", ClientUtils.ParameterToString(imageBase64.Value)));
+
+                    if (imageName.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("image_name", ClientUtils.ParameterToString(imageName.Value)));
+
+                    if (jpegQuality.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("jpeg_quality", ClientUtils.ParameterToString(jpegQuality.Value)));
+
+                    if (model.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("model", ClientUtils.ParameterToString(model.Value)));
+
+                    if (outFormat.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("out_format", ClientUtils.ParameterToString(outFormat.Value)));
+
+                    if (output.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("output", ClientUtils.ParameterToString(output.Value)));
+
+                    if (threshold.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("threshold", ClientUtils.ParameterToString(threshold.Value)));
+
+                    if (url.IsSet)
+                        formParameterLocalVars.Add(new KeyValuePair<string?, string?>("url", ClientUtils.ParameterToString(url.Value)));
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "multipart/form-data"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<PostImageMattingApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<PostImageMattingApiResponse>();
+                        PostImageMattingApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/image/matting", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterPostImageMattingDefaultImplementation(apiResponseLocalVar, backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url);
+
+                        Events.ExecuteOnPostImageMatting(apiResponseLocalVar);
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorPostImageMattingDefaultImplementation(e, "/image/matting", uriBuilderLocalVar.Path, backgroundColor, featherPx, file, imageBase64, imageName, jpegQuality, model, outFormat, output, threshold, url);
+                Events.ExecuteOnErrorPostImageMatting(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="PostImageMattingApiResponse"/>
+        /// </summary>
+        public partial class PostImageMattingApiResponse : uapi-sdk-csharp.Client.ApiResponse, IPostImageMattingApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<PostImageMattingApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="PostImageMattingApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostImageMattingApiResponse(ILogger<PostImageMattingApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="PostImageMattingApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public PostImageMattingApiResponse(ILogger<PostImageMattingApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting200Response? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting400Response? BadRequest()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting400Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting400Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public bool IsContentTooLarge => 413 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 413 ContentTooLarge
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting413Response? ContentTooLarge()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsContentTooLarge
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting413Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 413 ContentTooLarge and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryContentTooLarge([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting413Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ContentTooLarge();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)413);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 415 UnsupportedMediaType
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnsupportedMediaType => 415 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 415 UnsupportedMediaType
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting415Response? UnsupportedMediaType()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsUnsupportedMediaType
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting415Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 415 UnsupportedMediaType and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryUnsupportedMediaType([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting415Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = UnsupportedMediaType();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)415);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadGateway => 502 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 502 BadGateway
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting502Response? BadGateway()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsBadGateway
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting502Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 502 BadGateway and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadGateway([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting502Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadGateway();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)502);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public bool IsServiceUnavailable => 503 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 503 ServiceUnavailable
+            /// </summary>
+            /// <returns></returns>
+            public uapi-sdk-csharp.Model.PostImageMatting503Response? ServiceUnavailable()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsServiceUnavailable
+                    ? System.Text.Json.JsonSerializer.Deserialize<uapi-sdk-csharp.Model.PostImageMatting503Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 503 ServiceUnavailable and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryServiceUnavailable([NotNullWhen(true)]out uapi-sdk-csharp.Model.PostImageMatting503Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = ServiceUnavailable();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)503);
                 }
 
                 return result != null;
@@ -6518,7 +7205,7 @@ namespace uapi-sdk-csharp.Api
                         httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
-                        "image/png",
+                        "image/*",
                         "application/json"
                     };
 

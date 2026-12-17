@@ -119,6 +119,12 @@ namespace uapi-sdk-csharp.Client
                 return PostAiTranslateRequest.ContextEnumToJsonValue(postAiTranslateRequestContextEnum);
             if (obj is PostAiTranslateRequest.StyleEnum postAiTranslateRequestStyleEnum)
                 return PostAiTranslateRequest.StyleEnumToJsonValue(postAiTranslateRequestStyleEnum);
+            if (obj is PostExecutionRun200Response.StatusEnum postExecutionRun200ResponseStatusEnum)
+                return PostExecutionRun200Response.StatusEnumToJsonValue(postExecutionRun200ResponseStatusEnum);
+            if (obj is PostExecutionRunRequest.LanguageEnum postExecutionRunRequestLanguageEnum)
+                return PostExecutionRunRequest.LanguageEnumToJsonValue(postExecutionRunRequestLanguageEnum);
+            if (obj is PostExecutionRunRequestNetwork.ModeEnum postExecutionRunRequestNetworkModeEnum)
+                return PostExecutionRunRequestNetwork.ModeEnumToJsonValue(postExecutionRunRequestNetworkModeEnum);
             if (obj is PostSearchAggregateRequest.SortEnum postSearchAggregateRequestSortEnum)
                 return PostSearchAggregateRequest.SortEnumToJsonValue(postSearchAggregateRequestSortEnum);
             if (obj is PostSearchAggregateRequest.TimeRangeEnum postSearchAggregateRequestTimeRangeEnum)

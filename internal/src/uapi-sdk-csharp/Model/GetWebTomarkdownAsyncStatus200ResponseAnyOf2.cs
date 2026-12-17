@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// GetWebTomarkdownAsyncStatus200ResponseAnyOf2
+    /// 任务完成
     /// </summary>
     public partial class GetWebTomarkdownAsyncStatus200ResponseAnyOf2 : IValidatableObject
     {

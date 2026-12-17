@@ -53,10 +53,10 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostImageOcr400Response" /> class.
         /// </summary>
-        /// <param name="base64"></param>
-        public PostImageOcr400Response(Base64 base64)
+        /// <param name="postImageOcr400ResponseOneOf2"></param>
+        public PostImageOcr400Response(PostImageOcr400ResponseOneOf2 postImageOcr400ResponseOneOf2)
         {
-            Base64 = base64;
+            PostImageOcr400ResponseOneOf2 = postImageOcr400ResponseOneOf2;
             OnCreated();
         }
 
@@ -73,9 +73,9 @@ namespace uapi-sdk-csharp.Model
         public PostImageOcr400ResponseOneOf1? PostImageOcr400ResponseOneOf1 { get; set; }
 
         /// <summary>
-        /// Gets or Sets Base64
+        /// Gets or Sets PostImageOcr400ResponseOneOf2
         /// </summary>
-        public Base64? Base64 { get; set; }
+        public PostImageOcr400ResponseOneOf2? PostImageOcr400ResponseOneOf2 { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -124,7 +124,7 @@ namespace uapi-sdk-csharp.Model
 
             PostImageOcr400ResponseOneOf? postImageOcr400ResponseOneOf = default;
             PostImageOcr400ResponseOneOf1? postImageOcr400ResponseOneOf1 = default;
-            Base64? base64 = default;
+            PostImageOcr400ResponseOneOf2? postImageOcr400ResponseOneOf2 = default;
 
             Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
             while (utf8JsonReaderOneOf.Read())
@@ -143,8 +143,8 @@ namespace uapi-sdk-csharp.Model
                     Utf8JsonReader utf8JsonReaderPostImageOcr400ResponseOneOf1 = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostImageOcr400ResponseOneOf1?>(ref utf8JsonReaderPostImageOcr400ResponseOneOf1, jsonSerializerOptions, out postImageOcr400ResponseOneOf1);
 
-                    Utf8JsonReader utf8JsonReaderBase64 = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Base64?>(ref utf8JsonReaderBase64, jsonSerializerOptions, out base64);
+                    Utf8JsonReader utf8JsonReaderPostImageOcr400ResponseOneOf2 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<PostImageOcr400ResponseOneOf2?>(ref utf8JsonReaderPostImageOcr400ResponseOneOf2, jsonSerializerOptions, out postImageOcr400ResponseOneOf2);
                 }
             }
 
@@ -175,8 +175,8 @@ namespace uapi-sdk-csharp.Model
             if (postImageOcr400ResponseOneOf1 != null)
                 return new PostImageOcr400Response(postImageOcr400ResponseOneOf1);
 
-            if (base64 != null)
-                return new PostImageOcr400Response(base64);
+            if (postImageOcr400ResponseOneOf2 != null)
+                return new PostImageOcr400Response(postImageOcr400ResponseOneOf2);
 
             throw new JsonException();
         }

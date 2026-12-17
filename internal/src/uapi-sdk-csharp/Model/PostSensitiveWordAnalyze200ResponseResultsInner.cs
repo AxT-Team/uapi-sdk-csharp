@@ -77,7 +77,12 @@ namespace uapi-sdk-csharp.Model
             /// <summary>
             /// Enum Insult for value: insult
             /// </summary>
-            Insult = 5
+            Insult = 5,
+
+            /// <summary>
+            /// Enum Political for value: political
+            /// </summary>
+            Political = 6
         }
 
         /// <summary>
@@ -102,6 +107,9 @@ namespace uapi-sdk-csharp.Model
 
             if (value.Equals("insult"))
                 return CategoryEnum.Insult;
+
+            if (value.Equals("political"))
+                return CategoryEnum.Political;
 
             throw new NotImplementedException($"Could not convert value to type CategoryEnum: '{value}'");
         }
@@ -128,6 +136,9 @@ namespace uapi-sdk-csharp.Model
             if (value.Equals("insult"))
                 return CategoryEnum.Insult;
 
+            if (value.Equals("political"))
+                return CategoryEnum.Political;
+
             return null;
         }
 
@@ -153,6 +164,9 @@ namespace uapi-sdk-csharp.Model
 
             if (value == CategoryEnum.Insult)
                 return "insult";
+
+            if (value == CategoryEnum.Political)
+                return "political";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
@@ -299,15 +313,15 @@ namespace uapi-sdk-csharp.Model
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Confidence (decimal) maximum
-            if (this.ConfidenceOption.IsSet && this.ConfidenceOption.Value > (decimal)1.0)
+            if (this.ConfidenceOption.IsSet && this.ConfidenceOption.Value > (decimal)1)
             {
-                yield return new ValidationResult("Invalid value for Confidence, must be a value less than or equal to 1.0.", new [] { "Confidence" });
+                yield return new ValidationResult("Invalid value for Confidence, must be a value less than or equal to 1.", new [] { "Confidence" });
             }
 
             // Confidence (decimal) minimum
-            if (this.ConfidenceOption.IsSet && this.ConfidenceOption.Value < (decimal)0.0)
+            if (this.ConfidenceOption.IsSet && this.ConfidenceOption.Value < (decimal)0)
             {
-                yield return new ValidationResult("Invalid value for Confidence, must be a value greater than or equal to 0.0.", new [] { "Confidence" });
+                yield return new ValidationResult("Invalid value for Confidence, must be a value greater than or equal to 0.", new [] { "Confidence" });
             }
 
             yield break;

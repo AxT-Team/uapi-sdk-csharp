@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **IncludeNearby** | **bool** | 是否开启前后最近节日查询。 | [optional] 
 **Month** | **string** | 月视图查询参数。month 模式下为 YYYY-MM，其余模式下为空字符串。 | [optional] 
 **NearbyLimit** | **int** | 前后最近节日返回数量上限。 | [optional] 
+**Region** | **string** | 节假日地区：CN（中国大陆）或 HK（香港）。 | [optional] 
 **Timezone** | **string** | 实际生效的时区。 | [optional] 
 **Year** | **string** | 年视图查询参数。year 模式下为 YYYY，其余模式下为空字符串。 | [optional] 
 

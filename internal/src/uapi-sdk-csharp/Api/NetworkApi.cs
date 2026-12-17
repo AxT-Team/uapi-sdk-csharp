@@ -91,7 +91,7 @@ namespace uapi-sdk-csharp.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="ip">你需要查询的公网IP地址或域名（支持IPv4和IPv6）。</param>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkIpinfoApiResponse"/>&gt;</returns>
         Task<IGetNetworkIpinfoApiResponse> GetNetworkIpinfoAsync(string ip, Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
@@ -103,7 +103,7 @@ namespace uapi-sdk-csharp.Api
         /// 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </remarks>
         /// <param name="ip">你需要查询的公网IP地址或域名（支持IPv4和IPv6）。</param>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkIpinfoApiResponse"/>?&gt;</returns>
         Task<IGetNetworkIpinfoApiResponse?> GetNetworkIpinfoOrDefaultAsync(string ip, Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
@@ -115,7 +115,7 @@ namespace uapi-sdk-csharp.Api
         /// 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 &#x60;/network/ipinfo&#x60; 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkMyipApiResponse"/>&gt;</returns>
         Task<IGetNetworkMyipApiResponse> GetNetworkMyipAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
@@ -126,7 +126,7 @@ namespace uapi-sdk-csharp.Api
         /// <remarks>
         /// 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 &#x60;/network/ipinfo&#x60; 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </remarks>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkMyipApiResponse"/>?&gt;</returns>
         Task<IGetNetworkMyipApiResponse?> GetNetworkMyipOrDefaultAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default);
@@ -229,7 +229,7 @@ namespace uapi-sdk-csharp.Api
         /// 查询域名的WHOIS注册信息
         /// </summary>
         /// <remarks>
-        /// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        /// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 &#x60;registered&#x60; 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain">你需要查询WHOIS信息的域名。</param>
@@ -242,7 +242,7 @@ namespace uapi-sdk-csharp.Api
         /// 查询域名的WHOIS注册信息
         /// </summary>
         /// <remarks>
-        /// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        /// 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 &#x60;registered&#x60; 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
         /// </remarks>
         /// <param name="domain">你需要查询WHOIS信息的域名。</param>
         /// <param name="format">返回格式。留空或为 &#39;text&#39; 时返回原始WHOIS文本，设为 &#39;json&#39; 时返回结构化JSON。 (optional, default to text)</param>
@@ -1503,7 +1503,7 @@ namespace uapi-sdk-csharp.Api
         /// 查询 IP 想知道一个IP地址或域名来自哪里？这个接口可以帮你定位它。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 提供一个公网IPv4、IPv6地址或域名，我们会查询并返回它的地理位置（国家、省份、城市）、经纬度、以及所属的运营商（ISP）和自治系统（ASN）信息。这在网络安全分析、访问来源统计等领域非常有用。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </summary>
         /// <param name="ip">你需要查询的公网IP地址或域名（支持IPv4和IPv6）。</param>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkIpinfoApiResponse"/>&gt;</returns>
         public async Task<IGetNetworkIpinfoApiResponse?> GetNetworkIpinfoOrDefaultAsync(string ip, Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1523,7 +1523,7 @@ namespace uapi-sdk-csharp.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="ip">你需要查询的公网IP地址或域名（支持IPv4和IPv6）。</param>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkIpinfoApiResponse"/>&gt;</returns>
         public async Task<IGetNetworkIpinfoApiResponse> GetNetworkIpinfoAsync(string ip, Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1868,7 +1868,7 @@ namespace uapi-sdk-csharp.Api
         /// <summary>
         /// 查询我的 IP 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 &#x60;/network/ipinfo&#x60; 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </summary>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkMyipApiResponse"/>&gt;</returns>
         public async Task<IGetNetworkMyipApiResponse?> GetNetworkMyipOrDefaultAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1887,7 +1887,7 @@ namespace uapi-sdk-csharp.Api
         /// 查询我的 IP 想知道你自己的出口公网IP是多少吗？这个接口就是你的“网络身份证”。默认返回标准结果；如果传 &#x60;source&#x3D;commercial&#x60;，可以返回更完整的位置信息。  ## 功能概述 调用此接口，它会返回你（即发起请求的客户端）的公网IP地址，并附带与 &#x60;/network/ipinfo&#x60; 接口相同的地理位置和网络归属信息。非常适合用于在网页上向用户展示他们自己的IP和地理位置。  当传 &#x60;source&#x3D;commercial&#x60; 时，响应中会补充更完整的市、区、运营商、时区、海拔等信息，响应时间可能会稍长。
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="source">查询结果类型。不传时返回标准结果；如果设置为 &#x60;commercial&#x60;，将返回更完整的地理位置信息，但响应时间可能会稍长。 (optional)</param>
+        /// <param name="source">查询数据源。设置为 &#x60;commercial&#x60; 时使用商业数据源，返回更完整的地理位置信息，消耗 2 积分，响应时间可能会稍长；不传此参数时使用标准数据源，消耗 1 积分。 (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetNetworkMyipApiResponse"/>&gt;</returns>
         public async Task<IGetNetworkMyipApiResponse> GetNetworkMyipAsync(Option<string> source = default, System.Threading.CancellationToken cancellationToken = default)
@@ -3481,7 +3481,7 @@ namespace uapi-sdk-csharp.Api
         partial void OnErrorGetNetworkWhois(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string domain, Option<string> format);
 
         /// <summary>
-        /// 查询域名的WHOIS注册信息 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        /// 查询域名的WHOIS注册信息 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 &#x60;registered&#x60; 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
         /// </summary>
         /// <param name="domain">你需要查询WHOIS信息的域名。</param>
         /// <param name="format">返回格式。留空或为 &#39;text&#39; 时返回原始WHOIS文本，设为 &#39;json&#39; 时返回结构化JSON。 (optional, default to text)</param>
@@ -3500,7 +3500,7 @@ namespace uapi-sdk-csharp.Api
         }
 
         /// <summary>
-        /// 查询域名的WHOIS注册信息 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
+        /// 查询域名的WHOIS注册信息 想知道一个域名是什么时候注册的、注册商是谁、什么时候到期？WHOIS信息可以告诉你这一切。  ## 功能概述 这是一个在线的WHOIS查询工具。你可以通过如下两种方式获取WHOIS信息：  - **默认行为**（不带参数）：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为原始、未处理的WHOIS文本字符串。 - **JSON格式化**：&#x60;GET /api/v1/network/whois?domain&#x3D;google.com&amp;format&#x3D;json&#x60;   - 返回一个JSON对象，&#x60;whois&#x60; 字段为解析后的JSON对象，包含WHOIS信息中的键值对。  无论哪种格式，响应都会带上 &#x60;registered&#x60; 布尔值，用来直接判断域名当前是否已注册。未注册域名仍返回 HTTP 200，并保留原始 WHOIS 文本。  这样你既可以获得最全的原始信息，也可以方便地处理结构化数据。
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="domain">你需要查询WHOIS信息的域名。</param>

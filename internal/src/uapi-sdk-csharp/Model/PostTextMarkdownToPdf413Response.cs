@@ -33,16 +33,6 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf413Response" /> class.
         /// </summary>
-        /// <param name="markdown"></param>
-        public PostTextMarkdownToPdf413Response(Markdown markdown)
-        {
-            Markdown = markdown;
-            OnCreated();
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf413Response" /> class.
-        /// </summary>
         /// <param name="postTextMarkdownToPdf413ResponseOneOf"></param>
         public PostTextMarkdownToPdf413Response(PostTextMarkdownToPdf413ResponseOneOf postTextMarkdownToPdf413ResponseOneOf)
         {
@@ -50,17 +40,27 @@ namespace uapi-sdk-csharp.Model
             OnCreated();
         }
 
-        partial void OnCreated();
-
         /// <summary>
-        /// Gets or Sets Markdown
+        /// Initializes a new instance of the <see cref="PostTextMarkdownToPdf413Response" /> class.
         /// </summary>
-        public Markdown? Markdown { get; set; }
+        /// <param name="postTextMarkdownToPdf413ResponseOneOf1"></param>
+        public PostTextMarkdownToPdf413Response(PostTextMarkdownToPdf413ResponseOneOf1 postTextMarkdownToPdf413ResponseOneOf1)
+        {
+            PostTextMarkdownToPdf413ResponseOneOf1 = postTextMarkdownToPdf413ResponseOneOf1;
+            OnCreated();
+        }
+
+        partial void OnCreated();
 
         /// <summary>
         /// Gets or Sets PostTextMarkdownToPdf413ResponseOneOf
         /// </summary>
         public PostTextMarkdownToPdf413ResponseOneOf? PostTextMarkdownToPdf413ResponseOneOf { get; set; }
+
+        /// <summary>
+        /// Gets or Sets PostTextMarkdownToPdf413ResponseOneOf1
+        /// </summary>
+        public PostTextMarkdownToPdf413ResponseOneOf1? PostTextMarkdownToPdf413ResponseOneOf1 { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -107,8 +107,8 @@ namespace uapi-sdk-csharp.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Markdown? markdown = default;
             PostTextMarkdownToPdf413ResponseOneOf? postTextMarkdownToPdf413ResponseOneOf = default;
+            PostTextMarkdownToPdf413ResponseOneOf1? postTextMarkdownToPdf413ResponseOneOf1 = default;
 
             Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
             while (utf8JsonReaderOneOf.Read())
@@ -121,11 +121,11 @@ namespace uapi-sdk-csharp.Model
 
                 if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
                 {
-                    Utf8JsonReader utf8JsonReaderMarkdown = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Markdown?>(ref utf8JsonReaderMarkdown, jsonSerializerOptions, out markdown);
-
                     Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf413ResponseOneOf = utf8JsonReader;
                     ClientUtils.TryDeserialize<PostTextMarkdownToPdf413ResponseOneOf?>(ref utf8JsonReaderPostTextMarkdownToPdf413ResponseOneOf, jsonSerializerOptions, out postTextMarkdownToPdf413ResponseOneOf);
+
+                    Utf8JsonReader utf8JsonReaderPostTextMarkdownToPdf413ResponseOneOf1 = utf8JsonReader;
+                    ClientUtils.TryDeserialize<PostTextMarkdownToPdf413ResponseOneOf1?>(ref utf8JsonReaderPostTextMarkdownToPdf413ResponseOneOf1, jsonSerializerOptions, out postTextMarkdownToPdf413ResponseOneOf1);
                 }
             }
 
@@ -150,11 +150,11 @@ namespace uapi-sdk-csharp.Model
                 }
             }
 
-            if (markdown != null)
-                return new PostTextMarkdownToPdf413Response(markdown);
-
             if (postTextMarkdownToPdf413ResponseOneOf != null)
                 return new PostTextMarkdownToPdf413Response(postTextMarkdownToPdf413ResponseOneOf);
+
+            if (postTextMarkdownToPdf413ResponseOneOf1 != null)
+                return new PostTextMarkdownToPdf413Response(postTextMarkdownToPdf413ResponseOneOf1);
 
             throw new JsonException();
         }

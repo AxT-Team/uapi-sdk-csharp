@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// PostTextMarkdownToHtml400ResponseOneOf1
+    /// 缺少 Markdown 文本
     /// </summary>
     public partial class PostTextMarkdownToHtml400ResponseOneOf1 : IValidatableObject
     {
@@ -69,7 +69,7 @@ namespace uapi-sdk-csharp.Model
         /// <summary>
         /// Gets or Sets Message
         /// </summary>
-        /* <example>format 只允许 json 或 html</example> */
+        /* <example>text 不能为空</example> */
         [JsonPropertyName("message")]
         public string? Message { get { return this.MessageOption; } set { this.MessageOption = new(value); } }
 

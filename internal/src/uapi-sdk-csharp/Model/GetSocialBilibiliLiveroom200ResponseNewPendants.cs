@@ -137,16 +137,22 @@ namespace uapi-sdk-csharp.Model
                     switch (localVarJsonPropertyName)
                     {
                         case "badge":
-                            badge = new Option<GetSocialBilibiliLiveroom200ResponseNewPendantsBadge?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendantsBadge>(ref utf8JsonReader, jsonSerializerOptions));
+                            badge = new Option<GetSocialBilibiliLiveroom200ResponseNewPendantsBadge?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendantsBadge>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "frame":
-                            frame = new Option<GetSocialBilibiliLiveroom200ResponseNewPendantsFrame?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendantsFrame>(ref utf8JsonReader, jsonSerializerOptions));
+                            frame = new Option<GetSocialBilibiliLiveroom200ResponseNewPendantsFrame?>(JsonSerializer.Deserialize<GetSocialBilibiliLiveroom200ResponseNewPendantsFrame>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
                     }
                 }
             }
+
+            if (badge.IsSet && badge.Value == null)
+                throw new ArgumentNullException(nameof(badge), "Property is not nullable for class GetSocialBilibiliLiveroom200ResponseNewPendants.");
+
+            if (frame.IsSet && frame.Value == null)
+                throw new ArgumentNullException(nameof(frame), "Property is not nullable for class GetSocialBilibiliLiveroom200ResponseNewPendants.");
 
             return new GetSocialBilibiliLiveroom200ResponseNewPendants(badge, frame);
         }
@@ -175,22 +181,22 @@ namespace uapi-sdk-csharp.Model
         /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, GetSocialBilibiliLiveroom200ResponseNewPendants getSocialBilibiliLiveroom200ResponseNewPendants, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (getSocialBilibiliLiveroom200ResponseNewPendants.BadgeOption.IsSet && getSocialBilibiliLiveroom200ResponseNewPendants.Badge == null)
+                throw new ArgumentNullException(nameof(getSocialBilibiliLiveroom200ResponseNewPendants.Badge), "Property is required for class GetSocialBilibiliLiveroom200ResponseNewPendants.");
+
+            if (getSocialBilibiliLiveroom200ResponseNewPendants.FrameOption.IsSet && getSocialBilibiliLiveroom200ResponseNewPendants.Frame == null)
+                throw new ArgumentNullException(nameof(getSocialBilibiliLiveroom200ResponseNewPendants.Frame), "Property is required for class GetSocialBilibiliLiveroom200ResponseNewPendants.");
+
             if (getSocialBilibiliLiveroom200ResponseNewPendants.BadgeOption.IsSet)
-                if (getSocialBilibiliLiveroom200ResponseNewPendants.BadgeOption.Value != null)
-                {
-                    writer.WritePropertyName("badge");
-                    JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200ResponseNewPendants.Badge, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("badge");
+            {
+                writer.WritePropertyName("badge");
+                JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200ResponseNewPendants.Badge, jsonSerializerOptions);
+            }
             if (getSocialBilibiliLiveroom200ResponseNewPendants.FrameOption.IsSet)
-                if (getSocialBilibiliLiveroom200ResponseNewPendants.FrameOption.Value != null)
-                {
-                    writer.WritePropertyName("frame");
-                    JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200ResponseNewPendants.Frame, jsonSerializerOptions);
-                }
-                else
-                    writer.WriteNull("frame");
+            {
+                writer.WritePropertyName("frame");
+                JsonSerializer.Serialize(writer, getSocialBilibiliLiveroom200ResponseNewPendants.Frame, jsonSerializerOptions);
+            }
         }
     }
 }

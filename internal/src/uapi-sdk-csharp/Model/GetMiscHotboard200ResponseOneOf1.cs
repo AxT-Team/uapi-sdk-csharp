@@ -26,7 +26,7 @@ using uapi-sdk-csharp.Client;
 namespace uapi-sdk-csharp.Model
 {
     /// <summary>
-    /// GetMiscHotboard200ResponseOneOf1
+    /// 搜索模式
     /// </summary>
     public partial class GetMiscHotboard200ResponseOneOf1 : IValidatableObject
     {
